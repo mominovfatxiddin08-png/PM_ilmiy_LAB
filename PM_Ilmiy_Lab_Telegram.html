@@ -1,0 +1,2764 @@
+<!DOCTYPE html>
+<html lang="uz">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>PM Ilmiy Lab — Product Management O‘quv va Mashq Ilovasi</title>
+  <meta name="description" content="Product Management bo‘yicha ilmiy nazariya, formulalar, interaktiv laboratoriyalar, case-study simulyatsiyalar va testlar." />
+  
+  <meta name="theme-color" content="#2563eb" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-status-bar-style" content="default" />
+  <link rel="manifest" href="./manifest.json" />
+  <link rel="icon" type="image/svg+xml" href="./icon.svg" />
+  <script src="https://telegram.org/js/telegram-web-app.js" async></script>
+
+  <style>
+    /* ============== THEME TOKENS (Light / Dark / Telegram Mini App) ============== */
+    :root {
+      --background: #f8fafc;
+      --card: #ffffff;
+      --border: #e2e8f0;
+      --foreground: #0f172a;
+      --muted-foreground: #64748b;
+      --primary: #2563eb;
+      --primary-foreground: #ffffff;
+      --success: #16a34a;
+      --warning: #d97706;
+      --error: #dc2626;
+      --chart-1: #2563eb;
+      --chart-2: #0d9488;
+      --chart-3: #d97706;
+      --chart-4: #4f46e5;
+    }
+
+    html[data-theme="dark"] {
+      --background: #0b1120;
+      --card: #111a2e;
+      --border: #233049;
+      --foreground: #f1f5f9;
+      --muted-foreground: #94a3b8;
+      --primary: #3b82f6;
+      --primary-foreground: #ffffff;
+      --success: #22c55e;
+      --warning: #f59e0b;
+      --error: #f87171;
+      --chart-1: #60a5fa;
+      --chart-2: #2dd4bf;
+      --chart-3: #fbbf24;
+      --chart-4: #38bdf8;
+    }
+
+    /* ============== RESET & BASE ============== */
+    *, *::before, *::after { box-sizing: border-box; }
+    html { -webkit-text-size-adjust: 100%; font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif; }
+    body {
+      margin: 0;
+      padding: 0;
+      background-color: var(--background);
+      color: var(--foreground);
+      font-size: 14px;
+      line-height: 1.5;
+      -webkit-font-smoothing: antialiased;
+      padding-bottom: env(safe-area-inset-bottom, 0px);
+    }
+    h1, h2, h3, h4, p, pre, ul, ol { margin: 0; }
+    ul, ol { list-style: none; padding: 0; }
+    button, input, select, textarea { font: inherit; color: inherit; }
+    button { background: transparent; border: 0; cursor: pointer; }
+    button:disabled { opacity: 0.7; cursor: default; }
+    table { border-collapse: collapse; }
+    pre, code { font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, "Liberation Mono", monospace; }
+    header { padding-top: env(safe-area-inset-top, 0px); }
+
+    /* ============== CUSTOM COMPONENT STYLES ============== */
+    .tabular-nums { font-variant-numeric: tabular-nums; }
+    .no-scrollbar::-webkit-scrollbar { display: none; }
+    .no-scrollbar { -ms-overflow-style: none; scrollbar-width: none; }
+
+    .badge-primary { background: rgba(37,99,235,0.12); background: color-mix(in srgb, var(--primary) 13%, transparent); color: var(--primary); border: 1px solid rgba(37,99,235,0.28); border-color: color-mix(in srgb, var(--primary) 26%, transparent); }
+    .badge-success { background: rgba(22,163,74,0.12); background: color-mix(in srgb, var(--success) 13%, transparent); color: var(--success); border: 1px solid rgba(22,163,74,0.28); border-color: color-mix(in srgb, var(--success) 26%, transparent); }
+    .badge-warning { background: rgba(217,119,6,0.14); background: color-mix(in srgb, var(--warning) 14%, transparent); color: var(--warning); border: 1px solid rgba(217,119,6,0.3); border-color: color-mix(in srgb, var(--warning) 28%, transparent); }
+    .badge-error   { background: rgba(220,38,38,0.12); background: color-mix(in srgb, var(--error) 13%, transparent); color: var(--error); border: 1px solid rgba(220,38,38,0.28); border-color: color-mix(in srgb, var(--error) 26%, transparent); }
+
+    .surface-subtle       { background: rgba(100,116,139,0.08); background: color-mix(in srgb, var(--foreground) 4.5%, transparent); }
+    .surface-primary-soft { background: rgba(37,99,235,0.08); background: color-mix(in srgb, var(--primary) 8%, transparent); }
+    .surface-success-soft { background: rgba(22,163,74,0.08); background: color-mix(in srgb, var(--success) 8%, transparent); }
+    .surface-warning-soft { background: rgba(217,119,6,0.09); background: color-mix(in srgb, var(--warning) 9%, transparent); }
+    .surface-error-soft   { background: rgba(220,38,38,0.08); background: color-mix(in srgb, var(--error) 8%, transparent); }
+    .formula-box { background: rgba(100,116,139,0.07); background: color-mix(in srgb, var(--foreground) 4.5%, transparent); border: 1px solid var(--border); }
+
+    .flip-perspective { perspective: 1000px; }
+    .flip-inner { transition: transform 0.5s cubic-bezier(0.22, 1, 0.36, 1); transform-style: preserve-3d; position: relative; }
+    .flip-inner.flipped { transform: rotateY(180deg); }
+    .flip-face { backface-visibility: hidden; -webkit-backface-visibility: hidden; }
+    .flip-back { transform: rotateY(180deg); }
+
+    @keyframes fadeIn { from { opacity: 0; transform: translateY(4px); } to { opacity: 1; transform: translateY(0); } }
+    .panel-enter { animation: fadeIn 0.2s ease-out; }
+
+    .pm-input {
+      background: var(--background);
+      border: 1px solid var(--border);
+      color: var(--foreground);
+      border-radius: 0.5rem;
+      padding: 0.45rem 0.65rem;
+      font-size: 0.875rem;
+      width: 100%;
+      outline: none;
+      transition: border-color 0.15s ease, box-shadow 0.15s ease;
+    }
+    .pm-input:focus {
+      border-color: var(--primary);
+      box-shadow: 0 0 0 2px color-mix(in srgb, var(--primary) 18%, transparent);
+    }
+    input[type="range"] { cursor: pointer; }
+
+    /* Toast notification */
+    .toast {
+      position: fixed;
+      left: 50%;
+      bottom: calc(1.25rem + env(safe-area-inset-bottom, 0px));
+      transform: translateX(-50%) translateY(12px);
+      background: var(--foreground);
+      color: var(--background);
+      padding: 0.5rem 1rem;
+      border-radius: 9999px;
+      font-size: 0.75rem;
+      font-weight: 500;
+      opacity: 0;
+      pointer-events: none;
+      transition: opacity 0.2s ease, transform 0.2s ease;
+      z-index: 60;
+      box-shadow: 0 8px 24px rgba(0,0,0,0.18);
+    }
+    .toast.show { opacity: 1; transform: translateX(-50%) translateY(0); }
+
+    /* ============== UTILITY CLASSES (Zero-CDN Tailwind Subset) ============== */
+    .hidden { display: none !important; }
+    .block { display: block; }
+    .inline-block { display: inline-block; }
+    .flex { display: flex; }
+    .grid { display: grid; }
+    .flex-1 { flex: 1 1 0%; }
+    .flex-col { flex-direction: column; }
+    .flex-wrap { flex-wrap: wrap; }
+    .shrink-0 { flex-shrink: 0; }
+    .items-center { align-items: center; }
+    .items-start { align-items: flex-start; }
+    .justify-between { justify-content: space-between; }
+    .justify-center { justify-content: center; }
+    .justify-end { justify-content: flex-end; }
+
+    .grid-cols-1 { grid-template-columns: repeat(1, minmax(0, 1fr)); }
+    .grid-cols-2 { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+    .grid-cols-3 { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+    .col-span-2 { grid-column: span 2 / span 2; }
+    .col-span-full { grid-column: 1 / -1; }
+
+    .relative { position: relative; }
+    .absolute { position: absolute; }
+    .sticky { position: sticky; }
+    .top-0 { top: 0; }
+    .inset-0 { inset: 0; }
+    .z-30 { z-index: 30; }
+
+    .overflow-hidden { overflow: hidden; }
+    .overflow-x-auto { overflow-x: auto; }
+    .cursor-pointer { cursor: pointer; }
+    .truncate { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+    .whitespace-nowrap { white-space: nowrap; }
+    .whitespace-pre-line { white-space: pre-line; }
+    .whitespace-pre-wrap { white-space: pre-wrap; }
+
+    .m-0 { margin: 0; }
+    .mx-auto { margin-left: auto; margin-right: auto; }
+    .-mb-\[1px\] { margin-bottom: -1px; }
+    .mb-1 { margin-bottom: 0.25rem; }
+    .mb-2 { margin-bottom: 0.5rem; }
+    .mb-3 { margin-bottom: 0.75rem; }
+    .mb-4 { margin-bottom: 1rem; }
+    .mt-0\.5 { margin-top: 0.125rem; }
+    .mt-1 { margin-top: 0.25rem; }
+    .mt-1\.5 { margin-top: 0.375rem; }
+    .mt-3 { margin-top: 0.75rem; }
+    .mt-4 { margin-top: 1rem; }
+
+    .p-0 { padding: 0; }
+    .p-1\.5 { padding: 0.375rem; }
+    .p-2 { padding: 0.5rem; }
+    .p-2\.5 { padding: 0.625rem; }
+    .p-3 { padding: 0.75rem; }
+    .p-3\.5 { padding: 0.875rem; }
+    .p-4 { padding: 1rem; }
+    .p-5 { padding: 1.25rem; }
+    .p-6 { padding: 1.5rem; }
+    .px-1 { padding-left: 0.25rem; padding-right: 0.25rem; }
+    .px-2 { padding-left: 0.5rem; padding-right: 0.5rem; }
+    .px-2\.5 { padding-left: 0.625rem; padding-right: 0.625rem; }
+    .px-3 { padding-left: 0.75rem; padding-right: 0.75rem; }
+    .px-3\.5 { padding-left: 0.875rem; padding-right: 0.875rem; }
+    .px-4 { padding-left: 1rem; padding-right: 1rem; }
+    .py-0\.5 { padding-top: 0.125rem; padding-bottom: 0.125rem; }
+    .py-1 { padding-top: 0.25rem; padding-bottom: 0.25rem; }
+    .py-1\.5 { padding-top: 0.375rem; padding-bottom: 0.375rem; }
+    .py-2 { padding-top: 0.5rem; padding-bottom: 0.5rem; }
+    .py-2\.5 { padding-top: 0.625rem; padding-bottom: 0.625rem; }
+    .py-3 { padding-top: 0.75rem; padding-bottom: 0.75rem; }
+    .py-4 { padding-top: 1rem; padding-bottom: 1rem; }
+    .py-5 { padding-top: 1.25rem; padding-bottom: 1.25rem; }
+    .py-6 { padding-top: 1.5rem; padding-bottom: 1.5rem; }
+    .pt-1 { padding-top: 0.25rem; }
+    .pt-2 { padding-top: 0.5rem; }
+    .pt-3 { padding-top: 0.75rem; }
+    .pb-2 { padding-bottom: 0.5rem; }
+    .pb-3 { padding-bottom: 0.75rem; }
+    .pb-4 { padding-bottom: 1rem; }
+    .pl-2 { padding-left: 0.5rem; }
+    .pr-2 { padding-right: 0.5rem; }
+
+    .gap-1 { gap: 0.25rem; }
+    .gap-1\.5 { gap: 0.375rem; }
+    .gap-2 { gap: 0.5rem; }
+    .gap-2\.5 { gap: 0.625rem; }
+    .gap-3 { gap: 0.75rem; }
+    .gap-3\.5 { gap: 0.875rem; }
+    .gap-4 { gap: 1rem; }
+    .gap-5 { gap: 1.25rem; }
+    .gap-6 { gap: 1.5rem; }
+
+    .space-y-1 > :not(:first-child) { margin-top: 0.25rem; }
+    .space-y-1\.5 > :not(:first-child) { margin-top: 0.375rem; }
+    .space-y-2 > :not(:first-child) { margin-top: 0.5rem; }
+    .space-y-2\.5 > :not(:first-child) { margin-top: 0.625rem; }
+    .space-y-3 > :not(:first-child) { margin-top: 0.75rem; }
+    .space-y-4 > :not(:first-child) { margin-top: 1rem; }
+    .space-y-5 > :not(:first-child) { margin-top: 1.25rem; }
+    .space-y-6 > :not(:first-child) { margin-top: 1.5rem; }
+
+    .w-full { width: 100%; }
+    .w-2\.5 { width: 0.625rem; }
+    .w-9 { width: 2.25rem; }
+    .w-36 { width: 9rem; }
+    .min-w-0 { min-width: 0; }
+    .min-w-\[480px\] { min-width: 480px; }
+    .min-w-\[600px\] { min-width: 600px; }
+    .max-w-md { max-width: 28rem; }
+    .max-w-2xl { max-width: 42rem; }
+    .max-w-6xl { max-width: 72rem; }
+    .h-0\.5 { height: 0.125rem; }
+    .h-1\.5 { height: 0.375rem; }
+    .h-2 { height: 0.5rem; }
+    .h-9 { height: 2.25rem; }
+    .h-auto { height: auto; }
+    .h-full { height: 100%; }
+    .min-h-screen { min-height: 100vh; min-height: 100dvh; }
+    .min-h-\[180px\] { min-height: 180px; }
+    .min-h-\[240px\] { min-height: 240px; }
+
+    .border { border: 1px solid var(--border); }
+    .border-t { border-top: 1px solid var(--border); }
+    .border-b { border-bottom: 1px solid var(--border); }
+    .border-b-2 { border-bottom: 2px solid transparent; }
+    .last\:border-b-0:last-child { border-bottom: 0; }
+    .border-collapse { border-collapse: collapse; }
+    .rounded { border-radius: 0.25rem; }
+    .rounded-lg { border-radius: 0.5rem; }
+    .rounded-xl { border-radius: 0.75rem; }
+    .rounded-full { border-radius: 9999px; }
+
+    .text-xs { font-size: 0.75rem; line-height: 1rem; }
+    .text-sm { font-size: 0.875rem; line-height: 1.25rem; }
+    .text-base { font-size: 1rem; line-height: 1.5rem; }
+    .text-lg { font-size: 1.125rem; line-height: 1.75rem; }
+    .text-xl { font-size: 1.25rem; line-height: 1.75rem; }
+    .text-2xl { font-size: 1.5rem; line-height: 2rem; }
+    .text-4xl { font-size: 2.25rem; line-height: 2.5rem; }
+    .font-medium { font-weight: 500; }
+    .font-semibold { font-weight: 600; }
+    .font-bold { font-weight: 700; }
+    .font-mono { font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace; }
+    .text-left { text-align: left; }
+    .text-center { text-align: center; }
+    .text-right { text-align: right; }
+    .leading-tight { line-height: 1.25; }
+    .leading-snug { line-height: 1.375; }
+    .leading-relaxed { line-height: 1.625; }
+    .tracking-tight { letter-spacing: -0.02em; }
+    .tracking-wide { letter-spacing: 0.04em; }
+    .uppercase { text-transform: uppercase; }
+    .underline { text-decoration: underline; }
+    .antialiased { -webkit-font-smoothing: antialiased; -moz-osx-font-smoothing: grayscale; }
+
+    /* Semantic color utility mappings */
+    .bg-\[var\(--background\)\] { background-color: var(--background); }
+    .bg-\[var\(--card\)\] { background-color: var(--card); }
+    .bg-\[var\(--primary\)\] { background-color: var(--primary); }
+    .border-\[var\(--border\)\] { border-color: var(--border); }
+    .border-\[var\(--primary\)\] { border-color: var(--primary); }
+    .border-\[var\(--success\)\] { border-color: var(--success); }
+    .text-\[var\(--foreground\)\] { color: var(--foreground); }
+    .text-\[var\(--muted-foreground\)\] { color: var(--muted-foreground); }
+    .text-\[var\(--primary\)\] { color: var(--primary); }
+    .text-\[var\(--primary-foreground\)\] { color: var(--primary-foreground); }
+    .text-\[var\(--success\)\] { color: var(--success); }
+    .text-\[var\(--warning\)\] { color: var(--warning); }
+    .text-\[var\(--error\)\] { color: var(--error); }
+    .accent-\[var\(--primary\)\] { accent-color: var(--primary); }
+
+    .transition-all { transition: all 0.15s ease; }
+    .transition-colors { transition: color 0.15s ease, background-color 0.15s ease, border-color 0.15s ease; }
+    .transition-opacity { transition: opacity 0.15s ease; }
+    .duration-300 { transition-duration: 0.3s; }
+    .hover\:opacity-80:hover { opacity: 0.8; }
+    .hover\:opacity-85:hover { opacity: 0.85; }
+    .hover\:opacity-90:hover { opacity: 0.9; }
+    .hover\:opacity-95:hover { opacity: 0.95; }
+    .hover\:text-\[var\(--error\)\]:hover { color: var(--error); }
+
+    /* Responsive breakpoints */
+    @media (min-width: 640px) {
+      .sm\:inline { display: inline; }
+      .sm\:grid-cols-2 { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+      .sm\:grid-cols-4 { grid-template-columns: repeat(4, minmax(0, 1fr)); }
+      .sm\:grid-cols-12 { grid-template-columns: repeat(12, minmax(0, 1fr)); }
+      .sm\:col-span-2 { grid-column: span 2 / span 2; }
+      .sm\:col-span-4 { grid-column: span 4 / span 4; }
+      .sm\:col-span-12 { grid-column: span 12 / span 12; }
+      .sm\:p-6 { padding: 1.5rem; }
+      .sm\:px-6 { padding-left: 1.5rem; padding-right: 1.5rem; }
+      .sm\:py-6 { padding-top: 1.5rem; padding-bottom: 1.5rem; }
+      .sm\:w-44 { width: 11rem; }
+      .sm\:w-56 { width: 14rem; }
+      .sm\:w-auto { width: auto; }
+      .sm\:text-sm { font-size: 0.875rem; line-height: 1.25rem; }
+      .sm\:text-base { font-size: 1rem; line-height: 1.5rem; }
+      .sm\:text-lg { font-size: 1.125rem; line-height: 1.75rem; }
+      .sm\:text-xl { font-size: 1.25rem; line-height: 1.75rem; }
+      .sm\:text-2xl { font-size: 1.5rem; line-height: 2rem; }
+    }
+    @media (min-width: 768px) {
+      .md\:grid-cols-2 { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+      .md\:grid-cols-12 { grid-template-columns: repeat(12, minmax(0, 1fr)); }
+      .md\:col-span-5 { grid-column: span 5 / span 5; }
+      .md\:col-span-7 { grid-column: span 7 / span 7; }
+    }
+    @media (min-width: 1024px) {
+      .lg\:grid-cols-2 { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+      .lg\:grid-cols-3 { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+      .lg\:grid-cols-4 { grid-template-columns: repeat(4, minmax(0, 1fr)); }
+      .lg\:grid-cols-12 { grid-template-columns: repeat(12, minmax(0, 1fr)); }
+      .lg\:col-span-4 { grid-column: span 4 / span 4; }
+      .lg\:col-span-5 { grid-column: span 5 / span 5; }
+      .lg\:col-span-7 { grid-column: span 7 / span 7; }
+      .lg\:col-span-8 { grid-column: span 8 / span 8; }
+    }
+
+    /* Icon buttons */
+    .icon-btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      height: 30px;
+      padding: 0 0.55rem;
+      border-radius: 0.5rem;
+      border: 1px solid var(--border);
+      background: var(--card);
+      color: var(--foreground);
+      font-size: 0.75rem;
+      font-weight: 500;
+      gap: 0.3rem;
+      transition: opacity 0.15s ease;
+    }
+    .icon-btn:hover { opacity: 0.82; }
+  </style>
+
+
+</head>
+<body class="bg-[var(--background)] text-[var(--foreground)] antialiased m-0 p-0">
+  <div id="app" class="min-h-screen flex flex-col">
+
+    <!-- Top Header -->
+    <header class="sticky top-0 z-30 bg-[var(--background)] border-b border-[var(--border)]">
+      <div class="max-w-6xl mx-auto px-4 sm:px-6 pt-3 pb-2">
+        <div class="flex flex-wrap items-center justify-between gap-3">
+          <div class="flex items-center gap-3 min-w-0">
+            <div class="w-9 h-9 rounded-lg flex items-center justify-center shrink-0 badge-primary font-bold text-sm tracking-tight">
+              PM
+            </div>
+            <div class="min-w-0">
+              <h1 class="text-base sm:text-lg font-semibold leading-tight tracking-tight truncate">
+                PM Ilmiy Lab
+              </h1>
+              <p class="text-xs text-[var(--muted-foreground)] truncate">
+                Product Management: dalillarga asoslangan nazariya, laboratoriya va mashqlar
+              </p>
+            </div>
+          </div>
+
+          <!-- Progress summary pills -->
+          <div class="flex items-center gap-2 text-xs shrink-0">
+            <div class="flex items-center gap-1.5 px-2.5 py-1.5 rounded-lg border border-[var(--border)] bg-[var(--card)]" title="Sizning darajangiz va XP ballingiz">
+              <span class="font-semibold text-[var(--primary)] tabular-nums" id="header-xp">0 XP</span>
+              <span class="text-[var(--muted-foreground)] hidden sm:inline">•</span>
+              <span class="text-[var(--muted-foreground)] hidden sm:inline" id="header-level">Boshlang‘ich</span>
+            </div>
+            <div class="flex items-center gap-1.5 px-2.5 py-1.5 rounded-lg border border-[var(--border)] bg-[var(--card)]" title="Yakunlangan darslar">
+              <span class="text-[var(--muted-foreground)]">Darslar:</span>
+              <span class="font-semibold tabular-nums" id="header-lessons">0/7</span>
+            </div>
+            <button id="share-btn" onclick="shareApp()" class="icon-btn" title="Ulashish" aria-label="Ulashish">
+              <span>Ulashish</span>
+            </button>
+            <button id="theme-toggle" onclick="toggleTheme()" class="icon-btn" title="Yorug‘ / Qorong‘u rejim" aria-label="Temani almashtirish">
+              <span id="theme-icon">🌙</span>
+            </button>
+          </div>
+        </div>
+
+        <!-- Tab Navigation -->
+        <nav class="mt-3 flex items-center gap-1 overflow-x-auto no-scrollbar -mb-[1px]" role="tablist" aria-label="Asosiy bo‘limlar">
+          <button data-tab="overview" class="tab-btn px-3 py-2 text-xs sm:text-sm font-medium whitespace-nowrap border-b-2 transition-colors" role="tab">
+            Bosh sahifa
+          </button>
+          <button data-tab="lessons" class="tab-btn px-3 py-2 text-xs sm:text-sm font-medium whitespace-nowrap border-b-2 transition-colors" role="tab">
+            Darslar (7)
+          </button>
+          <button data-tab="lab" class="tab-btn px-3 py-2 text-xs sm:text-sm font-medium whitespace-nowrap border-b-2 transition-colors" role="tab">
+            Amaliy Lab
+          </button>
+          <button data-tab="cases" class="tab-btn px-3 py-2 text-xs sm:text-sm font-medium whitespace-nowrap border-b-2 transition-colors" role="tab">
+            Case-Study (5)
+          </button>
+          <button data-tab="quiz" class="tab-btn px-3 py-2 text-xs sm:text-sm font-medium whitespace-nowrap border-b-2 transition-colors" role="tab">
+            Test va Flashcard
+          </button>
+          <button data-tab="glossary" class="tab-btn px-3 py-2 text-xs sm:text-sm font-medium whitespace-nowrap border-b-2 transition-colors" role="tab">
+            Lug‘at va Manbalar
+          </button>
+        </nav>
+      </div>
+    </header>
+
+    <!-- Main Content -->
+    <main class="flex-1 max-w-6xl w-full mx-auto px-4 sm:px-6 py-5 sm:py-6">
+
+      <!-- TAB 1: OVERVIEW -->
+      <section id="panel-overview" class="tab-panel panel-enter space-y-6">
+        <!-- Hero Intro -->
+        <div class="bg-[var(--card)] border border-[var(--border)] rounded-xl p-5 sm:p-6">
+          <div class="grid lg:grid-cols-12 gap-6 items-center">
+            <div class="lg:col-span-7 space-y-3">
+              <div class="text-xs font-medium text-[var(--primary)] tracking-wide uppercase">
+                <span id="tg-greeting"></span>Ilmiy yondashuv • Evidence-Based Product Management
+              </div>
+              <h2 class="text-xl sm:text-2xl font-semibold tracking-tight leading-snug">
+                Product Manager — taxmin qiluvchi emas, gipoteza tekshiruvchi olim va strateg
+              </h2>
+              <p class="text-sm text-[var(--muted-foreground)] leading-relaxed">
+                Zamonaviy Product Management (PM) foydalanuvchi qiymati, biznes barqarorligi va texnologiya kesishmasida
+                qaror qabul qilish fanidir. Ushbu platforma xalqaro tan olingan ilmiy tadqiqotlar (SVPG, Continuous Discovery,
+                JTBD, A/B eksperimentlar statistikasi va SaaS Unit Economics) asosida bilim beradi va amaliy mashqlar bilan
+                mustahkamlaydi.
+              </p>
+              <div class="flex flex-wrap gap-2.5 pt-2">
+                <button onclick="switchTab('lessons')" class="px-4 py-2 rounded-lg text-sm font-medium bg-[var(--primary)] text-[var(--primary-foreground)] hover:opacity-90 transition-opacity">
+                  Darslarni boshlash
+                </button>
+                <button onclick="switchTab('lab')" class="px-4 py-2 rounded-lg text-sm font-medium border border-[var(--border)] bg-[var(--card)] text-[var(--foreground)] hover:opacity-80 transition-opacity">
+                  Kalkulyator va simulyatorlar
+                </button>
+                <button onclick="switchTab('cases')" class="px-4 py-2 rounded-lg text-sm font-medium border border-[var(--border)] bg-[var(--card)] text-[var(--foreground)] hover:opacity-80 transition-opacity">
+                  Case-study yechish
+                </button>
+              </div>
+            </div>
+
+            <!-- Overall Progress Summary -->
+            <div class="lg:col-span-5 bg-[var(--background)] border border-[var(--border)] rounded-xl p-4 space-y-3">
+              <div class="flex items-center justify-between text-sm">
+                <span class="font-medium">O‘quv jarayoningiz</span>
+                <span class="text-xs text-[var(--muted-foreground)] tabular-nums" id="ov-progress-pct">0%</span>
+              </div>
+              <div class="w-full h-2 rounded-full surface-subtle overflow-hidden">
+                <div id="ov-progress-bar" class="h-full rounded-full transition-all duration-300" style="width:0%; background: var(--primary);"></div>
+              </div>
+              <div class="grid grid-cols-2 gap-2.5 pt-1">
+                <div class="p-3 rounded-lg border border-[var(--border)] bg-[var(--card)]">
+                  <div class="text-xs text-[var(--muted-foreground)]">Darslar</div>
+                  <div class="text-lg font-semibold tabular-nums mt-0.5" id="ov-lessons-stat">0 / 7</div>
+                </div>
+                <div class="p-3 rounded-lg border border-[var(--border)] bg-[var(--card)]">
+                  <div class="text-xs text-[var(--muted-foreground)]">Case-studylar</div>
+                  <div class="text-lg font-semibold tabular-nums mt-0.5" id="ov-cases-stat">0 / 5</div>
+                </div>
+                <div class="p-3 rounded-lg border border-[var(--border)] bg-[var(--card)]">
+                  <div class="text-xs text-[var(--muted-foreground)]">Eng yaxshi test</div>
+                  <div class="text-lg font-semibold tabular-nums mt-0.5" id="ov-quiz-stat">—</div>
+                </div>
+                <div class="p-3 rounded-lg border border-[var(--border)] bg-[var(--card)]">
+                  <div class="text-xs text-[var(--muted-foreground)]">Flashcard</div>
+                  <div class="text-lg font-semibold tabular-nums mt-0.5" id="ov-cards-stat">0 / 16</div>
+                </div>
+              </div>
+              <div class="flex items-center justify-between pt-1 text-xs text-[var(--muted-foreground)]">
+                <span id="ov-level-desc">Daraja: Boshlang‘ich PM</span>
+                <button onclick="resetAllProgress()" class="underline hover:opacity-80 text-[var(--error)]">
+                  Natijani tozalash
+                </button>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Interactive 4 Big Risks Diagram (Marty Cagan, SVPG) -->
+        <div class="bg-[var(--card)] border border-[var(--border)] rounded-xl p-5 sm:p-6">
+          <div class="flex flex-wrap items-start justify-between gap-2 mb-4">
+            <div>
+              <h3 class="text-base font-semibold">Mahsulotning 4 Katta Riski (Marty Cagan, SVPG)</h3>
+              <p class="text-xs text-[var(--muted-foreground)] mt-0.5">Har bir blokni bosing — kim javobgar ekanligi va qanday tekshirilishi chiqadi</p>
+            </div>
+            <span class="text-xs px-2.5 py-1 rounded-full badge-primary">Interaktiv model</span>
+          </div>
+
+          <div class="grid md:grid-cols-12 gap-5 items-center">
+            <div class="md:col-span-7">
+              <div class="grid grid-cols-1 sm:grid-cols-2 gap-3" id="risk-grid">
+                <button data-risk="value" class="risk-card text-left p-4 rounded-xl border border-[var(--border)] transition-all hover:opacity-95">
+                  <div class="flex items-center justify-between gap-2">
+                    <span class="text-xs font-semibold uppercase tracking-wide" style="color: var(--chart-1);">1. Value Risk</span>
+                    <span class="text-xs px-2 py-0.5 rounded surface-subtle text-[var(--muted-foreground)]">PM</span>
+                  </div>
+                  <div class="text-sm font-semibold mt-1.5">Qiymat riski</div>
+                  <div class="text-xs text-[var(--muted-foreground)] mt-1">Mijozlar buni rostdan sotib oladimi yoki ishlatadimi?</div>
+                </button>
+                <button data-risk="usability" class="risk-card text-left p-4 rounded-xl border border-[var(--border)] transition-all hover:opacity-95">
+                  <div class="flex items-center justify-between gap-2">
+                    <span class="text-xs font-semibold uppercase tracking-wide" style="color: var(--chart-2);">2. Usability Risk</span>
+                    <span class="text-xs px-2 py-0.5 rounded surface-subtle text-[var(--muted-foreground)]">Designer</span>
+                  </div>
+                  <div class="text-sm font-semibold mt-1.5">Foydalanish qulayligi</div>
+                  <div class="text-xs text-[var(--muted-foreground)] mt-1">Foydalanuvchi undan qanday foydalanishni tushunadimi?</div>
+                </button>
+                <button data-risk="feasibility" class="risk-card text-left p-4 rounded-xl border border-[var(--border)] transition-all hover:opacity-95">
+                  <div class="flex items-center justify-between gap-2">
+                    <span class="text-xs font-semibold uppercase tracking-wide" style="color: var(--chart-3);">3. Feasibility Risk</span>
+                    <span class="text-xs px-2 py-0.5 rounded surface-subtle text-[var(--muted-foreground)]">Tech Lead</span>
+                  </div>
+                  <div class="text-sm font-semibold mt-1.5">Texnik amalga oshirish</div>
+                  <div class="text-xs text-[var(--muted-foreground)] mt-1">Jamoa buni mavjud vaqt va texnologiya bilan qura oladimi?</div>
+                </button>
+                <button data-risk="viability" class="risk-card text-left p-4 rounded-xl border border-[var(--border)] transition-all hover:opacity-95">
+                  <div class="flex items-center justify-between gap-2">
+                    <span class="text-xs font-semibold uppercase tracking-wide" style="color: var(--chart-4);">4. Viability Risk</span>
+                    <span class="text-xs px-2 py-0.5 rounded surface-subtle text-[var(--muted-foreground)]">PM + Biznes</span>
+                  </div>
+                  <div class="text-sm font-semibold mt-1.5">Biznes barqarorligi</div>
+                  <div class="text-xs text-[var(--muted-foreground)] mt-1">Moliya, huquq, sotuv va brend uchun foydalimi?</div>
+                </button>
+              </div>
+            </div>
+            <div class="md:col-span-5">
+              <div id="risk-detail" class="p-4 rounded-xl border border-[var(--border)] bg-[var(--background)] space-y-2.5 min-h-[180px]">
+                <!-- populated by JS -->
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Scientific Research Evidence -->
+        <div class="space-y-3">
+          <h3 class="text-base font-semibold">PM sohasidagi muhim ilmiy faktlar va tadqiqot natijalari</h3>
+          <div class="grid sm:grid-cols-2 lg:grid-cols-4 gap-3.5">
+            <div class="bg-[var(--card)] border border-[var(--border)] rounded-xl p-4 space-y-1.5">
+              <div class="text-2xl font-bold tabular-nums" style="color: var(--chart-1);">10–33%</div>
+              <div class="text-sm font-medium">G‘oyalarning muvaffaqiyati</div>
+              <p class="text-xs text-[var(--muted-foreground)] leading-relaxed">
+                Microsoft da sinovdan o‘tgan g‘oyalarning ~1/3 qismi, Bing va Google da esa faqat 10–20% qismi asosiy metrikani yaxshilagan (Kohavi, Tang &amp; Xu, 2020).
+              </p>
+            </div>
+            <div class="bg-[var(--card)] border border-[var(--border)] rounded-xl p-4 space-y-1.5">
+              <div class="text-2xl font-bold tabular-nums" style="color: var(--error);">26.1%</div>
+              <div class="text-sm font-medium">Peeking (erta to‘xtatish) xatosi</div>
+              <p class="text-xs text-[var(--muted-foreground)] leading-relaxed">
+                A/B testni har bir tashrifchidan keyin tekshirib birinchi p&lt;0.05 da to‘xtatish yolg‘on ijobiy natijani 5% dan 26.1% ga oshiradi (Evan Miller, 2010).
+              </p>
+            </div>
+            <div class="bg-[var(--card)] border border-[var(--border)] rounded-xl p-4 space-y-1.5">
+              <div class="text-2xl font-bold tabular-nums" style="color: var(--warning);">~6%</div>
+              <div class="text-sm font-medium">Sample Ratio Mismatch (SRM)</div>
+              <p class="text-xs text-[var(--muted-foreground)] leading-relaxed">
+                Microsoft eksperimentlarining taxminan 6% qismida foydalanuvchilar guruhlarga notekis taqsimlanib, natija buzilgan (Lukas Vermeer).
+              </p>
+            </div>
+            <div class="bg-[var(--card)] border border-[var(--border)] rounded-xl p-4 space-y-1.5">
+              <div class="text-2xl font-bold tabular-nums" style="color: var(--success);">+20%</div>
+              <div class="text-sm font-medium">Tuzilgan gipoteza samarasi</div>
+              <p class="text-xs text-[var(--muted-foreground)] leading-relaxed">
+                Aniq gipoteza bilan test o‘tkazadigan jamoalar noaniq g‘oya tekshiradiganlarga qaraganda ~20% ko‘proq A/B testlarda yutadi (HBR tadqiqoti).
+              </p>
+            </div>
+          </div>
+        </div>
+
+        <!-- Learning Roadmap -->
+        <div class="bg-[var(--card)] border border-[var(--border)] rounded-xl p-5 space-y-3">
+          <div class="flex items-center justify-between">
+            <h3 class="text-base font-semibold">O‘quv yo‘l xaritasi (7 ta ilmiy modul)</h3>
+            <span class="text-xs text-[var(--muted-foreground)]">Har bir dars uchun +50 XP</span>
+          </div>
+          <div id="overview-roadmap" class="grid sm:grid-cols-2 lg:grid-cols-3 gap-2.5"></div>
+        </div>
+      </section>
+
+      <!-- TAB 2: LESSONS -->
+      <section id="panel-lessons" class="tab-panel hidden panel-enter">
+        <div class="grid lg:grid-cols-12 gap-5 items-start">
+          <!-- Sidebar list -->
+          <aside id="lessons-sidebar" class="lg:col-span-4 space-y-2">
+            <div class="flex items-center justify-between px-1 mb-1">
+              <h2 class="text-sm font-semibold">Nazariy modullar</h2>
+              <span class="text-xs text-[var(--muted-foreground)] tabular-nums" id="sidebar-lesson-count">0/7 tayyor</span>
+            </div>
+            <div id="lesson-list" class="space-y-1.5"></div>
+          </aside>
+
+          <!-- Lesson Detail -->
+          <article id="lesson-detail-container" class="lg:col-span-8 bg-[var(--card)] border border-[var(--border)] rounded-xl p-5 sm:p-6 space-y-5">
+            <!-- Populated by JS -->
+          </article>
+        </div>
+      </section>
+
+      <!-- TAB 3: INTERACTIVE LAB -->
+      <section id="panel-lab" class="tab-panel hidden panel-enter space-y-5">
+        <div class="flex flex-wrap items-center justify-between gap-3">
+          <div>
+            <h2 class="text-lg font-semibold">Amaliy Laboratoriya</h2>
+            <p class="text-xs text-[var(--muted-foreground)]">Real formulalar va statistik algoritmlar asosida hisob-kitob qiling</p>
+          </div>
+          <div class="flex gap-1.5 overflow-x-auto no-scrollbar" id="lab-subtabs">
+            <button data-lab="rice" class="lab-subbtn px-3 py-1.5 rounded-lg text-xs font-medium border transition-colors whitespace-nowrap">RICE Kalkulyator</button>
+            <button data-lab="economics" class="lab-subbtn px-3 py-1.5 rounded-lg text-xs font-medium border transition-colors whitespace-nowrap">Unit Economics &amp; Cohort</button>
+            <button data-lab="abtest" class="lab-subbtn px-3 py-1.5 rounded-lg text-xs font-medium border transition-colors whitespace-nowrap">A/B Test &amp; Statistika</button>
+            <button data-lab="kano" class="lab-subbtn px-3 py-1.5 rounded-lg text-xs font-medium border transition-colors whitespace-nowrap">Kano Klassifikator</button>
+          </div>
+        </div>
+
+        <!-- LAB A: RICE -->
+        <div id="lab-rice" class="lab-panel space-y-4">
+          <div class="bg-[var(--card)] border border-[var(--border)] rounded-xl p-5 space-y-4">
+            <div class="flex flex-wrap items-start justify-between gap-2">
+              <div>
+                <h3 class="text-base font-semibold">RICE Ustuvorlik Kalkulyatori (Intercom, 2016)</h3>
+                <p class="text-xs text-[var(--muted-foreground)] mt-0.5">Formula: <code class="font-mono">RICE = (Reach × Impact × Confidence) / Effort</code></p>
+              </div>
+              <button onclick="resetRiceFeatures()" class="text-xs px-2.5 py-1 rounded-lg border border-[var(--border)] hover:opacity-80">Misolni tiklash</button>
+            </div>
+
+            <!-- Add feature form -->
+            <form id="rice-form" class="grid sm:grid-cols-12 gap-2.5 p-3.5 rounded-lg surface-subtle border border-[var(--border)]">
+              <div class="sm:col-span-4">
+                <label class="block text-xs text-[var(--muted-foreground)] mb-1">Funksiya / g‘oya nomi</label>
+                <input id="rice-name" type="text" placeholder="Masalan: Tezkor QR to‘lov" required class="pm-input" />
+              </div>
+              <div class="sm:col-span-2">
+                <label class="block text-xs text-[var(--muted-foreground)] mb-1">Reach (oyiga)</label>
+                <input id="rice-reach" type="number" min="1" step="1" value="1000" required class="pm-input tabular-nums" />
+              </div>
+              <div class="sm:col-span-2">
+                <label class="block text-xs text-[var(--muted-foreground)] mb-1">Impact</label>
+                <select id="rice-impact" class="pm-input">
+                  <option value="3">3 — Juda katta</option>
+                  <option value="2">2 — Yuqori</option>
+                  <option value="1" selected>1 — O‘rta</option>
+                  <option value="0.5">0.5 — Past</option>
+                  <option value="0.25">0.25 — Minimal</option>
+                </select>
+              </div>
+              <div class="sm:col-span-2">
+                <label class="block text-xs text-[var(--muted-foreground)] mb-1">Confidence</label>
+                <select id="rice-confidence" class="pm-input">
+                  <option value="1">100% — Yuqori</option>
+                  <option value="0.8" selected>80% — O‘rta</option>
+                  <option value="0.5">50% — Past</option>
+                </select>
+              </div>
+              <div class="sm:col-span-2">
+                <label class="block text-xs text-[var(--muted-foreground)] mb-1">Effort (kishi-oy)</label>
+                <input id="rice-effort" type="number" min="0.1" step="0.1" value="2" required class="pm-input tabular-nums" />
+              </div>
+              <div class="sm:col-span-12 flex justify-end pt-1">
+                <button type="submit" class="px-4 py-1.5 rounded-lg text-xs font-medium bg-[var(--primary)] text-[var(--primary-foreground)] hover:opacity-90">
+                  + Backlogga qo‘shish
+                </button>
+              </div>
+            </form>
+
+            <!-- Ranked table -->
+            <div class="overflow-x-auto">
+              <table class="w-full text-sm border-collapse min-w-[600px]">
+                <thead>
+                  <tr class="border-b border-[var(--border)] text-left text-xs text-[var(--muted-foreground)]">
+                    <th class="py-2 pr-2">#</th>
+                    <th class="py-2 px-2">Funksiya</th>
+                    <th class="py-2 px-2 text-right">Reach</th>
+                    <th class="py-2 px-2 text-right">Impact</th>
+                    <th class="py-2 px-2 text-right">Conf.</th>
+                    <th class="py-2 px-2 text-right">Effort</th>
+                    <th class="py-2 px-2 text-right">RICE bali</th>
+                    <th class="py-2 pl-2 w-36">Taqqoslash</th>
+                    <th class="py-2 pl-2"></th>
+                  </tr>
+                </thead>
+                <tbody id="rice-tbody"></tbody>
+              </table>
+            </div>
+            <div class="text-xs text-[var(--muted-foreground)] p-3 rounded-lg formula-box">
+              <strong>Ilmiy maslahat:</strong> RICE reytingi faqat qaror qabul qilish uchun yo‘naltiruvchi vositadir. Agar ma’lumotlaringiz taxmin bo‘lsa (Confidence &lt; 50%), uni dasturlashdan oldin arzon <em>Discovery</em> testi o‘tkazing.
+            </div>
+          </div>
+        </div>
+
+        <!-- LAB B: UNIT ECONOMICS -->
+        <div id="lab-economics" class="lab-panel hidden space-y-4">
+          <div class="bg-[var(--card)] border border-[var(--border)] rounded-xl p-5 space-y-5">
+            <div>
+              <h3 class="text-base font-semibold">SaaS Unit Economics &amp; Cohort Retention Simulyatori</h3>
+              <p class="text-xs text-[var(--muted-foreground)] mt-0.5">Slayderlarni suring va LTV, CAC Payback, NRR hamda 12 oylik saqlanish grafigini kuzating</p>
+            </div>
+
+            <div class="grid lg:grid-cols-12 gap-5">
+              <!-- Controls -->
+              <div class="lg:col-span-5 space-y-4">
+                <div>
+                  <div class="flex justify-between text-xs mb-1">
+                    <span class="text-[var(--muted-foreground)]">ARPA / ARPU (oylik daromad / mijoz)</span>
+                    <span class="font-semibold tabular-nums" id="ue-arpa-val">$40</span>
+                  </div>
+                  <input id="ue-arpa" type="range" min="5" max="500" step="5" value="40" class="w-full accent-[var(--primary)]" />
+                </div>
+                <div>
+                  <div class="flex justify-between text-xs mb-1">
+                    <span class="text-[var(--muted-foreground)]">Gross Margin (yalpi marja %)</span>
+                    <span class="font-semibold tabular-nums" id="ue-margin-val">75%</span>
+                  </div>
+                  <input id="ue-margin" type="range" min="20" max="95" step="1" value="75" class="w-full accent-[var(--primary)]" />
+                </div>
+                <div>
+                  <div class="flex justify-between text-xs mb-1">
+                    <span class="text-[var(--muted-foreground)]">Monthly Churn (oylik chiqib ketish %)</span>
+                    <span class="font-semibold tabular-nums" id="ue-churn-val">4.0%</span>
+                  </div>
+                  <input id="ue-churn" type="range" min="0.5" max="20" step="0.5" value="4" class="w-full accent-[var(--primary)]" />
+                </div>
+                <div>
+                  <div class="flex justify-between text-xs mb-1">
+                    <span class="text-[var(--muted-foreground)]">Monthly Expansion (upsell o‘sish %)</span>
+                    <span class="font-semibold tabular-nums" id="ue-expansion-val">2.0%</span>
+                  </div>
+                  <input id="ue-expansion" type="range" min="0" max="10" step="0.5" value="2" class="w-full accent-[var(--primary)]" />
+                </div>
+                <div>
+                  <div class="flex justify-between text-xs mb-1">
+                    <span class="text-[var(--muted-foreground)]">CAC (mijoz jalb qilish xarajati)</span>
+                    <span class="font-semibold tabular-nums" id="ue-cac-val">$200</span>
+                  </div>
+                  <input id="ue-cac" type="range" min="10" max="2000" step="10" value="200" class="w-full accent-[var(--primary)]" />
+                </div>
+              </div>
+
+              <!-- KPIs + Chart -->
+              <div class="lg:col-span-7 space-y-4">
+                <div class="grid grid-cols-2 sm:grid-cols-4 gap-2.5">
+                  <div class="p-3 rounded-lg border border-[var(--border)] bg-[var(--background)]">
+                    <div class="text-xs text-[var(--muted-foreground)]">LTV</div>
+                    <div class="text-lg font-bold tabular-nums mt-0.5" id="ue-ltv">$750</div>
+                  </div>
+                  <div class="p-3 rounded-lg border border-[var(--border)] bg-[var(--background)]">
+                    <div class="text-xs text-[var(--muted-foreground)]">LTV : CAC</div>
+                    <div class="text-lg font-bold tabular-nums mt-0.5" id="ue-ratio">3.8:1</div>
+                    <div class="text-xs mt-0.5" id="ue-ratio-badge"></div>
+                  </div>
+                  <div class="p-3 rounded-lg border border-[var(--border)] bg-[var(--background)]">
+                    <div class="text-xs text-[var(--muted-foreground)]">CAC Payback</div>
+                    <div class="text-lg font-bold tabular-nums mt-0.5" id="ue-payback">6.7 oy</div>
+                    <div class="text-xs mt-0.5" id="ue-payback-badge"></div>
+                  </div>
+                  <div class="p-3 rounded-lg border border-[var(--border)] bg-[var(--background)]">
+                    <div class="text-xs text-[var(--muted-foreground)]">Yillik NRR</div>
+                    <div class="text-lg font-bold tabular-nums mt-0.5" id="ue-nrr">78%</div>
+                    <div class="text-xs text-[var(--muted-foreground)] tabular-nums" id="ue-grr">GRR: 61%</div>
+                  </div>
+                </div>
+
+                <!-- SVG Retention Chart -->
+                <div class="p-4 rounded-lg border border-[var(--border)] bg-[var(--background)] space-y-2">
+                  <div class="flex flex-wrap items-center justify-between gap-2 text-xs">
+                    <span class="font-medium">12 oylik Cohort Retention va Daromad egri chizig‘i</span>
+                    <div class="flex items-center gap-3 text-[var(--muted-foreground)]">
+                      <span class="flex items-center gap-1"><span class="w-2.5 h-0.5 inline-block" style="background: var(--chart-1);"></span> Mijozlar (%)</span>
+                      <span class="flex items-center gap-1"><span class="w-2.5 h-0.5 inline-block" style="background: var(--chart-2);"></span> Net Revenue (%)</span>
+                    </div>
+                  </div>
+                  <div id="ue-chart" class="w-full"></div>
+                </div>
+
+                <div class="text-xs text-[var(--muted-foreground)] formula-box rounded-lg p-3 space-y-1">
+                  <div><strong>LTV</strong> = (ARPA × Gross Margin%) ÷ Monthly Churn%</div>
+                  <div><strong>CAC Payback</strong> = CAC ÷ (ARPA × Gross Margin%)</div>
+                  <div><strong>Sog‘lom benchmarklar:</strong> LTV:CAC ≥ 3:1, CAC Payback &lt; 12 oy, B2B NRR &gt; 100%, B2B oylik Churn &lt; 5%.</div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- LAB C: A/B TEST -->
+        <div id="lab-abtest" class="lab-panel hidden space-y-4">
+          <div class="grid lg:grid-cols-2 gap-4">
+            <!-- Sample Size Calculator -->
+            <div class="bg-[var(--card)] border border-[var(--border)] rounded-xl p-5 space-y-4">
+              <div>
+                <h3 class="text-base font-semibold">1. A/B Test Namuna Hajmi (Sample Size)</h3>
+                <p class="text-xs text-[var(--muted-foreground)] mt-0.5">Testni boshlashdan oldin nechta foydalanuvchi kerakligini hisoblang</p>
+              </div>
+              <div class="grid grid-cols-2 gap-3">
+                <div>
+                  <label class="block text-xs text-[var(--muted-foreground)] mb-1">Bazaviy konversiya (%)</label>
+                  <input id="ab-base" type="number" step="0.1" min="0.1" max="99" value="4.0" class="pm-input tabular-nums" />
+                </div>
+                <div>
+                  <label class="block text-xs text-[var(--muted-foreground)] mb-1">MDE — Nisbiy o‘sish (%)</label>
+                  <input id="ab-mde" type="number" step="1" min="1" max="200" value="10" class="pm-input tabular-nums" />
+                </div>
+                <div>
+                  <label class="block text-xs text-[var(--muted-foreground)] mb-1">Ishonch darajasi (1−α)</label>
+                  <select id="ab-sig" class="pm-input">
+                    <option value="0.90">90% (α = 0.10)</option>
+                    <option value="0.95" selected>95% (α = 0.05)</option>
+                    <option value="0.99">99% (α = 0.01)</option>
+                  </select>
+                </div>
+                <div>
+                  <label class="block text-xs text-[var(--muted-foreground)] mb-1">Statistik quvvat (1−β)</label>
+                  <select id="ab-power" class="pm-input">
+                    <option value="0.80" selected>80% (standart)</option>
+                    <option value="0.90">90% (yuqori)</option>
+                  </select>
+                </div>
+                <div class="col-span-2">
+                  <label class="block text-xs text-[var(--muted-foreground)] mb-1">Kunlik trafik (har bir guruhga)</label>
+                  <input id="ab-daily" type="number" min="10" step="100" value="3000" class="pm-input tabular-nums" />
+                </div>
+              </div>
+              <div class="p-4 rounded-lg border border-[var(--border)] bg-[var(--background)] grid grid-cols-3 gap-2 text-center">
+                <div>
+                  <div class="text-xs text-[var(--muted-foreground)]">Har bir guruh</div>
+                  <div class="text-lg font-bold tabular-nums mt-0.5" style="color: var(--primary);" id="ab-per-var">38,233</div>
+                </div>
+                <div>
+                  <div class="text-xs text-[var(--muted-foreground)]">Jami (A+B)</div>
+                  <div class="text-lg font-bold tabular-nums mt-0.5" id="ab-total">76,466</div>
+                </div>
+                <div>
+                  <div class="text-xs text-[var(--muted-foreground)]">Taxminiy muddat</div>
+                  <div class="text-lg font-bold tabular-nums mt-0.5" id="ab-days">13 kun</div>
+                </div>
+              </div>
+              <p class="text-xs text-[var(--muted-foreground)]" id="ab-mde-note"></p>
+            </div>
+
+            <!-- Significance & SRM Checker -->
+            <div class="bg-[var(--card)] border border-[var(--border)] rounded-xl p-5 space-y-4">
+              <div>
+                <h3 class="text-base font-semibold">2. Natija Tekshirgich (p-value + SRM)</h3>
+                <p class="text-xs text-[var(--muted-foreground)] mt-0.5">A va B guruh natijalarini kiriting va statistik ahamiyatni tekshiring</p>
+              </div>
+              <div class="grid grid-cols-2 gap-3">
+                <div class="p-3 rounded-lg surface-subtle border border-[var(--border)] space-y-2">
+                  <div class="text-xs font-semibold">Variant A (Control)</div>
+                  <div>
+                    <label class="block text-xs text-[var(--muted-foreground)]">Foydalanuvchilar</label>
+                    <input id="res-na" type="number" min="1" value="10000" class="pm-input tabular-nums mt-0.5" />
+                  </div>
+                  <div>
+                    <label class="block text-xs text-[var(--muted-foreground)]">Konversiyalar</label>
+                    <input id="res-ca" type="number" min="0" value="400" class="pm-input tabular-nums mt-0.5" />
+                  </div>
+                </div>
+                <div class="p-3 rounded-lg surface-subtle border border-[var(--border)] space-y-2">
+                  <div class="text-xs font-semibold">Variant B (Test)</div>
+                  <div>
+                    <label class="block text-xs text-[var(--muted-foreground)]">Foydalanuvchilar</label>
+                    <input id="res-nb" type="number" min="1" value="10000" class="pm-input tabular-nums mt-0.5" />
+                  </div>
+                  <div>
+                    <label class="block text-xs text-[var(--muted-foreground)]">Konversiyalar</label>
+                    <input id="res-cb" type="number" min="0" value="465" class="pm-input tabular-nums mt-0.5" />
+                  </div>
+                </div>
+              </div>
+              <div id="ab-result-box" class="p-4 rounded-lg border border-[var(--border)] bg-[var(--background)] space-y-2 text-sm"></div>
+            </div>
+          </div>
+
+          <!-- Hypothesis Builder -->
+          <div class="bg-[var(--card)] border border-[var(--border)] rounded-xl p-5 space-y-3">
+            <h3 class="text-base font-semibold">3. Ilmiy Gipoteza Konstruktori</h3>
+            <div class="grid sm:grid-cols-2 lg:grid-cols-4 gap-3">
+              <div>
+                <label class="block text-xs text-[var(--muted-foreground)] mb-1">Agar biz (o‘zgarish)</label>
+                <input id="hyp-change" type="text" value="ro‘yxatdan o‘tishni 5 qadamdan 2 qadamga qisqartirsak" class="pm-input" />
+              </div>
+              <div>
+                <label class="block text-xs text-[var(--muted-foreground)] mb-1">Segment uchun</label>
+                <input id="hyp-seg" type="text" value="yangi mobil foydalanuvchilar" class="pm-input" />
+              </div>
+              <div>
+                <label class="block text-xs text-[var(--muted-foreground)] mb-1">Asosiy metrika va o‘zgarish</label>
+                <input id="hyp-metric" type="text" value="aktivatsiya darajasi 12% ga oshadi" class="pm-input" />
+              </div>
+              <div>
+                <label class="block text-xs text-[var(--muted-foreground)] mb-1">Chunki (dalil/tadqiqot)</label>
+                <input id="hyp-why" type="text" value="62% foydalanuvchi 3-qadamda SMS kutmay chiqib ketmoqda" class="pm-input" />
+              </div>
+            </div>
+            <div class="p-3.5 rounded-lg formula-box text-sm leading-relaxed" id="hyp-output"></div>
+          </div>
+        </div>
+
+        <!-- LAB D: KANO MODEL -->
+        <div id="lab-kano" class="lab-panel hidden space-y-4">
+          <div class="bg-[var(--card)] border border-[var(--border)] rounded-xl p-5 space-y-4">
+            <div>
+              <h3 class="text-base font-semibold">Kano Modeli Klassifikatori (Noriaki Kano, 1984)</h3>
+              <p class="text-xs text-[var(--muted-foreground)] mt-0.5">Mijoz so‘rovnomasidagi ikki savolga berilgan javob asosida funksiyaning strategik toifasini aniqlang</p>
+            </div>
+            <div class="grid md:grid-cols-2 gap-4">
+              <div class="p-4 rounded-lg surface-subtle border border-[var(--border)] space-y-2">
+                <label class="block text-sm font-medium">Funksional savol: Agar bu funksiya <u>bo‘lsa</u>, qanday his qilasiz?</label>
+                <select id="kano-func" class="pm-input">
+                  <option value="0">1. Menga juda yoqadi (Like)</option>
+                  <option value="1">2. Shunday bo‘lishi kerak (Expect)</option>
+                  <option value="2">3. Befarqman (Neutral)</option>
+                  <option value="3">4. Bunga chidayman (Live with)</option>
+                  <option value="4">5. Menga yoqmaydi (Dislike)</option>
+                </select>
+              </div>
+              <div class="p-4 rounded-lg surface-subtle border border-[var(--border)] space-y-2">
+                <label class="block text-sm font-medium">Disfunksional savol: Agar bu funksiya <u>bo‘lmasa</u>, qanday his qilasiz?</label>
+                <select id="kano-dys" class="pm-input">
+                  <option value="0">1. Menga juda yoqadi (Like)</option>
+                  <option value="1">2. Shunday bo‘lishi kerak (Expect)</option>
+                  <option value="2">3. Befarqman (Neutral)</option>
+                  <option value="3">4. Bunga chidayman (Live with)</option>
+                  <option value="4" selected>5. Menga yoqmaydi (Dislike)</option>
+                </select>
+              </div>
+            </div>
+            <div id="kano-result" class="p-4 rounded-xl border border-[var(--border)] bg-[var(--background)] space-y-2"></div>
+
+            <!-- Kano Evaluation Table -->
+            <div class="overflow-x-auto pt-2">
+              <div class="text-xs font-medium text-[var(--muted-foreground)] mb-2">Kano baholash matritsasi (A=Attractive, O=Performance, M=Must-be, I=Indifferent, R=Reverse, Q=Questionable)</div>
+              <table class="w-full text-xs text-center border-collapse min-w-[480px]" id="kano-matrix-table"></table>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- TAB 4: CASE STUDIES -->
+      <section id="panel-cases" class="tab-panel hidden panel-enter space-y-6">
+        <div class="flex flex-wrap items-center justify-between gap-2">
+          <div>
+            <h2 class="text-lg font-semibold">Amaliy Case-Study Simulyatsiyalar</h2>
+            <p class="text-xs text-[var(--muted-foreground)]">Real PM vaziyatlarida eng to‘g‘ri ilmiy qarorni tanlang va asosini o‘rganing</p>
+          </div>
+          <span class="text-xs px-2.5 py-1 rounded-full badge-primary tabular-nums" id="cases-score-badge">0 / 5 yechilgan</span>
+        </div>
+
+        <div class="grid lg:grid-cols-12 gap-5 items-start">
+          <div id="case-list" class="lg:col-span-4 space-y-2"></div>
+          <div id="case-detail" class="lg:col-span-8 bg-[var(--card)] border border-[var(--border)] rounded-xl p-5 sm:p-6 space-y-4"></div>
+        </div>
+
+        <!-- Mom Test Exercise -->
+        <div class="bg-[var(--card)] border border-[var(--border)] rounded-xl p-5 space-y-4">
+          <div class="flex flex-wrap items-center justify-between gap-2">
+            <div>
+              <h3 class="text-base font-semibold">Tezkor mashq: “The Mom Test” intervyu savollari</h3>
+              <p class="text-xs text-[var(--muted-foreground)]">Har bir savolni baholang: u o‘tmishdagi real xatti-harakatni ochadimi (<strong>Yaxshi</strong>) yoki taxminiy/yo‘naltiruvchi savolmi (<strong>Yomon</strong>)?</p>
+            </div>
+            <span class="text-xs font-medium tabular-nums" id="mom-score">0 / 6</span>
+          </div>
+          <div id="mom-list" class="grid sm:grid-cols-2 gap-3"></div>
+        </div>
+      </section>
+
+      <!-- TAB 5: QUIZ & FLASHCARDS -->
+      <section id="panel-quiz" class="tab-panel hidden panel-enter space-y-5">
+        <div class="flex flex-wrap items-center justify-between gap-3">
+          <div>
+            <h2 class="text-lg font-semibold">Bilimni tekshirish va takrorlash</h2>
+            <p class="text-xs text-[var(--muted-foreground)]">Ilmiy testlar va eslab qolish uchun flashcardlar</p>
+          </div>
+          <div class="flex gap-1.5">
+            <button id="qmode-quiz" onclick="setQuizMode('quiz')" class="px-3 py-1.5 rounded-lg text-xs font-medium border">Test (15 savol)</button>
+            <button id="qmode-cards" onclick="setQuizMode('cards')" class="px-3 py-1.5 rounded-lg text-xs font-medium border">Flashcardlar (16)</button>
+          </div>
+        </div>
+
+        <!-- Quiz Container -->
+        <div id="quiz-view" class="space-y-4">
+          <div class="flex flex-wrap items-center gap-2" id="quiz-topic-filters"></div>
+          <div id="quiz-card" class="bg-[var(--card)] border border-[var(--border)] rounded-xl p-5 sm:p-6 space-y-4"></div>
+        </div>
+
+        <!-- Flashcards Container -->
+        <div id="cards-view" class="hidden space-y-4 max-w-2xl mx-auto">
+          <div class="flex items-center justify-between text-xs text-[var(--muted-foreground)]">
+            <span id="fc-counter" class="tabular-nums">1 / 16</span>
+            <span id="fc-mastered" class="tabular-nums">O‘zlashtirilgan: 0 / 16</span>
+            <button onclick="shuffleFlashcards()" class="underline hover:opacity-80">Aralashtirish</button>
+          </div>
+          <div class="w-full h-1.5 rounded-full surface-subtle overflow-hidden">
+            <div id="fc-progress" class="h-full transition-all duration-300" style="width:0%; background: var(--success);"></div>
+          </div>
+
+          <div class="flip-perspective cursor-pointer" onclick="flipCard()">
+            <div id="fc-inner" class="flip-inner min-h-[240px]">
+              <div class="flip-face bg-[var(--card)] border border-[var(--border)] rounded-xl p-6 flex flex-col items-center justify-center text-center min-h-[240px]">
+                <span class="text-xs px-2.5 py-0.5 rounded-full badge-primary mb-3" id="fc-cat">Kategoriya</span>
+                <div class="text-xl sm:text-2xl font-semibold tracking-tight" id="fc-front">Atama</div>
+                <div class="text-xs text-[var(--muted-foreground)] mt-4">Javobni ko‘rish uchun bosing</div>
+              </div>
+              <div class="flip-face flip-back absolute inset-0 bg-[var(--card)] border border-[var(--primary)] rounded-xl p-6 flex flex-col items-center justify-center text-center min-h-[240px]">
+                <div class="text-xs text-[var(--primary)] font-medium mb-2" id="fc-back-title">Tushuntirish</div>
+                <p class="text-sm sm:text-base leading-relaxed" id="fc-back">Izoh</p>
+                <div class="text-xs text-[var(--muted-foreground)] font-mono mt-3" id="fc-back-formula"></div>
+              </div>
+            </div>
+          </div>
+
+          <div class="flex flex-wrap items-center justify-between gap-2">
+            <button onclick="prevCard()" class="px-3.5 py-2 rounded-lg text-xs font-medium border border-[var(--border)] bg-[var(--card)] hover:opacity-80">← Oldingi</button>
+            <div class="flex gap-2">
+              <button onclick="markCard(false)" class="px-3.5 py-2 rounded-lg text-xs font-medium badge-warning hover:opacity-90">Takrorlash kerak</button>
+              <button onclick="markCard(true)" class="px-3.5 py-2 rounded-lg text-xs font-medium badge-success hover:opacity-90">Bilaman ✓</button>
+            </div>
+            <button onclick="nextCard()" class="px-3.5 py-2 rounded-lg text-xs font-medium border border-[var(--border)] bg-[var(--card)] hover:opacity-80">Keyingi →</button>
+          </div>
+        </div>
+      </section>
+
+      <!-- TAB 6: GLOSSARY & REFERENCES -->
+      <section id="panel-glossary" class="tab-panel hidden panel-enter space-y-6">
+        <div class="bg-[var(--card)] border border-[var(--border)] rounded-xl p-5 space-y-4">
+          <div class="flex flex-wrap items-center justify-between gap-3">
+            <div>
+              <h2 class="text-lg font-semibold">PM Ilmiy Lug‘ati</h2>
+              <p class="text-xs text-[var(--muted-foreground)]">28 ta muhim atama, formulalar va o‘zbekcha izohlar</p>
+            </div>
+            <div class="flex flex-wrap gap-2 w-full sm:w-auto">
+              <input id="gloss-search" type="search" placeholder="Atama qidirish..." class="pm-input sm:w-56" />
+              <select id="gloss-cat" class="pm-input sm:w-44">
+                <option value="all">Barcha toifalar</option>
+                <option value="Strategiya">Strategiya &amp; Asoslar</option>
+                <option value="Discovery">Discovery &amp; JTBD</option>
+                <option value="Prioritization">Prioritization</option>
+                <option value="Metrikalar">Metrikalar &amp; Moliya</option>
+                <option value="Statistika">Eksperiment &amp; Statistika</option>
+              </select>
+            </div>
+          </div>
+          <div id="gloss-grid" class="grid sm:grid-cols-2 lg:grid-cols-3 gap-3"></div>
+        </div>
+
+        <!-- Foundational Books -->
+        <div class="space-y-3">
+          <h3 class="text-base font-semibold">Tavsiya etiladigan klassik ilmiy manbalar</h3>
+          <div id="books-grid" class="grid sm:grid-cols-2 lg:grid-cols-4 gap-3.5"></div>
+        </div>
+      </section>
+
+    </main>
+
+    <footer class="border-t border-[var(--border)] py-4 px-4 text-center text-xs text-[var(--muted-foreground)]">
+      PM Ilmiy Lab • Telegram Mini App va offline foydalanish uchun moslashtirilgan • Progressingiz localStorage da saqlanadi
+    </footer>
+    <div id="toast" class="toast" role="status" aria-live="polite"></div>
+  </div>
+
+  <script>
+    // =========================================================================
+    // DATA: SCIENTIFIC PM CONTENT (IN UZBEK)
+    // =========================================================================
+
+    const RISKS_DATA = {
+      value: {
+        title: "Qiymat riski (Value Risk)",
+        owner: "Product Manager",
+        color: "var(--chart-1)",
+        question: "Mijozlar ushbu mahsulot yoki funksiyani sotib oladimi yoxud boshqa alternativlardan voz kechib uni tanlaydimi?",
+        methods: "Mijoz intervyulari (The Mom Test), JTBD tahlili, Fake Door testi, Landing Page MVP, Prototype Value test.",
+        note: "Eng muhim risk! Agar foydalanuvchiga mahsulot kerak bo‘lmasa, qolgan 3 ta riskni hal qilishning foydasi yo‘q."
+      },
+      usability: {
+        title: "Foydalanish qulayligi riski (Usability Risk)",
+        owner: "Product Designer",
+        color: "var(--chart-2)",
+        question: "Haqiqiy, shoshayotgan va chalg‘igan foydalanuvchi hech kimning yordamisiz bu funksiyadan foydalana oladimi?",
+        methods: "Interaktiv Figma prototip bilan usability testing (5 nafar foydalanuvchi ko‘pincha ~80% muammolarni ochadi), session recordings.",
+        note: "Foydalanuvchining 'tushundim' degan gapiga emas, real vazifani bajarishiga qarang."
+      },
+      feasibility: {
+        title: "Texnik amalga oshirish riski (Feasibility Risk)",
+        owner: "Tech Lead / Muhandislar",
+        color: "var(--chart-3)",
+        question: "Bizda mavjud vaqt, bilim, arxitektura va texnologiya bilan buni ishonchli va tez qura olamizmi?",
+        methods: "Technical Spike (vaqt cheklangan tadqiqot), arxitektura ko‘rigi, AI model evals va yuklama (load) testlari.",
+        note: "Muhandislarni faqat kod yozish bosqichida emas, Discovery bosqichidayoq jarayonga jalb qiling."
+      },
+      viability: {
+        title: "Biznes barqarorligi riski (Viability Risk)",
+        owner: "PM + Moliya, Huquq, Sotuv",
+        color: "var(--chart-4)",
+        question: "Bu yechim kompaniya uchun iqtisodiy, huquqiy (compliance), marketing va qo‘llab-quvvatlash nuqtai nazaridan ishlaydimi?",
+        methods: "Unit Economics hisobi (LTV:CAC, margin), huquqiy/xavfsizlik tekshiruvi, stakeholder ko‘rigi, narx (pricing) testi.",
+        note: "Marty Cagan bu 4-riskni INSPIRED (2-nashr) da qo‘shgan — ko‘plab yaxshi g‘oyalar aynan huquq yoki marja sababli to‘xtaydi."
+      }
+    };
+
+    const LESSONS = [
+      {
+        id: 1,
+        title: "PM asoslari va 4 Katta Risk",
+        tag: "Strategiya",
+        duration: "6 daq",
+        source: "Marty Cagan — INSPIRED (SVPG)",
+        summary: "Haqiqiy Product Management — bu tayyor ro‘yxat (roadmap) bo‘yicha funksiya chiqarish emas, balki biznes va foydalanuvchi uchun natija (outcome) yaratishdir.",
+        concepts: [
+          { h: "Feature Factory (Project model) vs Product Operating Model", p: "An’anaviy kompaniyalarda rahbariyat tayyor yechimlarni ro‘yxat qilib beradi va jamoa faqat 'vaqtida topshirish' (output) bilan baholanadi. Zamonaviy modelda esa vakolatli (empowered) jamoaga yechilishi kerak bo‘lgan muammo va maqsadli ko‘rsatkich (outcome) beriladi." },
+          { h: "Product Trio (Mahsulot uchligi)", p: "Har bir mahsulot jamoasining yadrosi: Product Manager (qiymat va biznes), Product Designer (qulaylik va UX), va Tech Lead (texnik imkoniyat). Ular qarorni ketma-ket topshirish orqali emas, birgalikda qabul qiladi." },
+          { h: "Marty Caganning 4 Katta Riski", p: "Kod yozishdan oldin 4 ta noaniqlik yo‘qotilishi shart: Value (kerakmi?), Usability (tushunarlimi?), Feasibility (qura olamizmi?), Viability (biznesga foydalimi?)." }
+        ],
+        formula: "Samarali PM = Mijoz muammosi × Biznes maqsadi × Texnik imkoniyat\n\nDiscovery (to‘g‘ri mahsulotni topish) + Delivery (mahsulotni sifatli qurish)",
+        example: {
+          title: "O‘zbekiston bozori misoli: Fintech ilova",
+          text: "Rahbariyat 'ilova ichiga kripto-hamyon qo‘shamiz' deb buyurtma berishi — Feature Factory. Kuchli PM esa avval 4 riskni tekshiradi: foydalanuvchiga bu rostdan kerakmi (Value), Markaziy bank litsenziyasi va qonunchilikka mosmi (Viability), jamoa xavfsizlikni ta’minlay oladimi (Feasibility), oddiy foydalanuvchi interfeysni tushunadimi (Usability)?"
+        },
+        antipatterns: [
+          "PM faqat Jira tiketlarini yozib, muhandislarni boshqaruvchi 'project manager' ga aylanishi.",
+          "Biznes risk (huquq, soliq, qo‘llab-quvvatlash xarajati) haqida faqat ishga tushirishdan 2 kun oldin o‘ylash.",
+          "Mijoz bilan suhbatlashmasdan faqat rahbar yoki raqobatchiga qarab qaror qabul qilish."
+        ],
+        check: {
+          q: "Qaysi risk odatda qolgan uchtasini 'filtrlaydi', ya’ni usiz boshqa risklarni tekshirish ma’nosiz?",
+          options: ["Feasibility (Texnik imkoniyat)", "Value (Qiymat riski)", "Usability (Qulaylik)"],
+          correct: 1,
+          explain: "Agar mahsulot hech kimga kerak bo‘lmasa (Value = 0), uni qulay qilib yasash va tez kodlash faqat vaqt va pul isrofidir."
+        }
+      },
+      {
+        id: 2,
+        title: "Product Discovery va OST",
+        tag: "Discovery",
+        duration: "7 daq",
+        source: "Teresa Torres — Continuous Discovery Habits (2021)",
+        summary: "Uzluksiz tadqiqot (Continuous Discovery) — bu mahsulot jamoasining yiliga bir marta emas, balki har hafta mijozlar bilan gaplashib, g‘oyalarni tezkor tekshirish odatidir.",
+        concepts: [
+          { h: "Haftalik mijoz bilan aloqa (Weekly Touchpoint)", p: "Product Trio (PM + Designer + Engineer) har hafta kamida 1–2 nafar real foydalanuvchi bilan suhbatlashadi. Bu yiliga bir marta o‘tkazilgan katta tadqiqotdan ko‘ra ancha dolzarb qarorlarga olib keladi." },
+          { h: "Opportunity Solution Tree (OST)", p: "Teresa Torres yaratgan 4 darajali vizual daraxt: 1) Desired Outcome (choraklik maqsad) → 2) Opportunities (mijoz ehtiyojlari, og‘riqlari, istaklari) → 3) Solutions (imkoniyatni yechuvchi g‘oyalar) → 4) Assumption Tests (eng xatarli taxminlarni tekshiruvchi kichik tajribalar)." },
+          { h: "Dual-Track Agile", p: "Discovery va Delivery ketma-ket emas, parallel olib boriladi. Bugun dasturchilar oldin tasdiqlangan funksiyani qurayotganda, PM va dizayner (va tech lead) keyingi sprintlar uchun g‘oyalarni sinab ko‘radi." }
+        ],
+        formula: "Outcome (1 ta o‘lchanadigan maqsad)\n  └── Opportunities (mijoz muammolari)\n        └── Solutions (kamida 3 ta alternativ g‘oya)\n              └── Assumption Tests (eng arzon tajribalar)",
+        example: {
+          title: "Yetkazib berish (Delivery) ilovasi misoli",
+          text: "Outcome: 'Takroriy buyurtmalarni 15% ga oshirish'. Opportunity: 'Mijozlar har safar bir xil taomlarni qidirib vaqt yo‘qotmoqda'. Solutions: (a) 'Yana buyurtma berish' tugmasi, (b) Shaxsiy tavsiyalar, (c) Haftalik obuna. Eng arzon test: dastlab 'Yana buyurtma berish' tugmasi bosilishini tekshiruvchi Fake Door yoki kichik prototip."
+        },
+        antipatterns: [
+          "Muammoni (Opportunity) o‘tkazib yuborib, darhol birinchi kelgan yechimni (Solution) kodlash.",
+          "Har bir imkoniyat uchun faqat bitta yechim o‘ylash ('Build it or not' tuzog‘i).",
+          "Mijozlardan kelajak haqida so‘rash ('Bu funksiyani ishlatarmidingiz?' — odamlar xushmuomalalik uchun 'ha' deydi)."
+        ],
+        check: {
+          q: "Opportunity Solution Tree (OST) da eng tepada (ildizida) nima turadi?",
+          options: ["Tayyor funksiyalar ro‘yxati (Backlog)", "Aniq o‘lchanadigan maqsad (Desired Outcome)", "Texnik arxitektura sxemasi"],
+          correct: 1,
+          explain: "OST har doim bitta aniq o‘lchanadigan biznes/mahsulot natijasidan (Outcome) boshlanadi, shunda barcha imkoniyat va yechimlar asosiy maqsadga xizmat qiladi."
+        }
+      },
+      {
+        id: 3,
+        title: "Jobs-to-be-Done (JTBD) nazariyasi",
+        tag: "Discovery",
+        duration: "6 daq",
+        source: "Clayton Christensen & Anthony Ulwick",
+        summary: "Odamlar mahsulotni xususiyatlari uchun emas, hayotlaridagi muayyan 'ishni' (job) bajarish va bir holatdan yaxshiroq holatga o‘tish uchun 'ishga yollashadi' (hire).",
+        concepts: [
+          { h: "3 xil 'Job' o‘lchami", p: "1) Functional (amaliy vazifa: tez pul o‘tkazish), 2) Emotional (hissiy: xavfsiz va xotirjam his qilish), 3) Social (ijtimoiy: do‘stlar oldida zamonaviy ko‘rinish)." },
+          { h: "Job Story formulasi (Intercom / Alan Klement)", p: "Oddiy User Story ('Men foydalanuvchi sifatida...') ko‘pincha kontekstni yo‘qotadi. Job Story vaziyat va motivatsiyani aniq ko‘rsatadi." },
+          { h: "4 Forces of Progress (Taraqqiyotning 4 kuchi)", p: "Mijoz yangi mahsulotga o‘tishi uchun: (Push — hozirgi muammo itarishi + Pull — yangi yechim tortishi) > (Anxiety — yangisidan qo‘rquv + Habit — eski odatga bog‘lanish)." }
+        ],
+        formula: "Job Story:\n\"Qachonki [vaziyat/kontekst], men [motivatsiya] xohlayman, shunda [kutilgan natija].\"\n\nSwitch tenglamasi:\n(Push + Pull) > (Anxiety + Habit)",
+        example: {
+          title: "Onlayn til o‘rganish ilovasi",
+          text: "Push: 'Ishda ingliz tilida hujjat yozishga qiynalyapman.' Pull: 'Kuniga 10 daqiqa AI bilan gaplashib o‘rganish.' Anxiety: 'Bepul versiyasi foydali bo‘lmasa-chi?' Habit: 'Men o‘rganib qolgan YouTube darslari bor.' PM Anxiety ni bepul sinov orqali kamaytirishi kerak."
+        },
+        antipatterns: [
+          "Foydalanuvchini faqat demografiya (yoshi, jinsi) bo‘yicha guruhlab, vaziyat (context) ni unutish.",
+          "Raqobatchini faqat bir xil kategoriyadan qidirish (masalan, Excel va Notion — ikkalasi ham bir xil 'Job' uchun raqobatchi bo‘lishi mumkin).",
+          "Hissiy va ijtimoiy motivatsiyalarni e’tiborsiz qoldirish."
+        ],
+        check: {
+          q: "JTBD bo‘yicha mijoz yangi mahsulotga o‘tishidan oldin qaysi kuchlar o‘zgarishga TO‘SQINLIK qiladi?",
+          options: ["Push va Pull", "Anxiety (Xavotir) va Habit (Odat)", "Functional va Social jobs"],
+          correct: 1,
+          explain: "Anxiety (yangi yechim ishlamay qolishidan qo‘rquv) va Habit (eski odatlarga sodiqlik) mijozni eski mahsulotda ushlab turadi."
+        }
+      },
+      {
+        id: 4,
+        title: "Ustuvorlik belgilash: RICE, Kano, MoSCoW",
+        tag: "Prioritization",
+        duration: "7 daq",
+        source: "Intercom (2016), Noriaki Kano (1984), DSDM (1994)",
+        summary: "Resurslar doim cheklangan. Ilmiy prioritization modellari bahslarni shaxsiy fikrdan raqamli va shaffof muhokamaga o‘tkazadi.",
+        concepts: [
+          { h: "RICE Scoring (Intercom)", p: "O‘sish bosqichidagi (Growth) jamoalar uchun eng mashhur formula. Reach (ta’sir qiladigan odamlar soni), Impact (0.25–3 shkala), Confidence (50%–100% ishonch), Effort (kishi-oy)." },
+          { h: "Kano Modeli (1984)", p: "Funksiyalarni mijoz qoniqishiga ta’siri bo‘yicha 3 asosiy guruhga ajratadi: Must-be (asosiy — bo‘lmasa jahli chiqadi, bo‘lsa oddiy qabul qiladi), Performance (qancha ko‘p bo‘lsa shuncha yaxshi), Attractive/Delighter (kutilmagan quvonch)." },
+          { h: "Qaysi bosqichda qaysi model?", p: "PMF dan oldin: JTBD + Value/Effort (tezkor qaror). Growth bosqichida: RICE + OKR + North Star. Enterprise va muddati qat’iy relizlarda: MoSCoW (Must, Should, Could, Won’t) va Cost of Delay." }
+        ],
+        formula: "RICE = (Reach × Impact × Confidence) / Effort\n\nICE = (Impact + Confidence + Ease) / 3  (yoki ko‘paytma)\n\nCost of Delay (CD3) = Kechikish zarari / Ish davomiyligi",
+        example: {
+          title: "Ikkita funksiyani RICE da solishtirish",
+          text: "A) 'Qorong‘u rejim': Reach=10,000, Impact=0.5, Conf=100%, Effort=2 → RICE = (10000×0.5×1)/2 = 2,500.\nB) '1-bosishda to‘lov': Reach=4,000, Impact=2, Conf=80%, Effort=1 → RICE = (4000×2×0.8)/1 = 6,400. B g‘oya ustuvor!"
+        },
+        antipatterns: [
+          "RICE ga taxminiy raqamlarni kiritib, natijani 'mutlaq haqiqat' deb qabul qilish ('confident nonsense').",
+          "4 kishilik startapda bir vaqtda Scrum, RICE, Kano, MoSCoW va OKR ni ishlatib, mijoz bilan suhbatga vaqt qoldirmaslik.",
+          "Must-be funksiyalar (xavfsizlik, tezlik) ni tugatmay turib, Delighter lar ortidan quvish."
+        ],
+        check: {
+          q: "Kano modelida 'bo‘lmasa foydalanuvchi juda norozi bo‘ladi, ammo bo‘lsa alohida xursand bo‘lmaydi' degan xususiyat qaysi?",
+          options: ["Attractive (Delighter)", "Performance", "Must-be (Asosiy talab)"],
+          correct: 2,
+          explain: "Masalan, bank ilovasida pul o‘tkazmasining xatosiz ishlashi — Must-be. U ishlagani uchun hech kim maqtamaydi, lekin ishlamasa ilovani o‘chirib tashlaydi."
+        }
+      },
+      {
+        id: 5,
+        title: "Metrikalar: AARRR, North Star, HEART & Unit Economics",
+        tag: "Metrikalar",
+        duration: "8 daq",
+        source: "Dave McClure, Google UX, Amplitude, David Skok",
+        summary: "To‘g‘ri tanlangan metrika jamoani bitta yo‘nalishda birlashtiradi. Noto‘g‘ri metrika esa 'Vanity metric' (yolg‘on quvonch) tug‘diradi.",
+        concepts: [
+          { h: "AARRR (Pirate Metrics)", p: "Acquisition (jalb qilish) → Activation (ilk qiymat / AHA moment) → Retention (qayta qaytish) → Revenue (daromad) → Referral (tavsiya). Muhim: ro‘yxatdan o‘tish — bu Activation emas!" },
+          { h: "North Star Metric & Google HEART", p: "North Star — mijoz olgan asosiy qiymatni aks ettiruvchi yagona yetakchi metrika (masalan, Spotify: 'tinglangan soatlar'). Google HEART esa UX sifatini o‘lchaydi: Happiness, Engagement, Adoption, Retention, Task success." },
+          { h: "Unit Economics va Cohort Retention", p: "Biznes barqarorligi uchun har bir mijozdan keladigan sof foyda (LTV) uni jalb qilish xarajatidan (CAC) kamida 3 baravar katta bo‘lishi kerak. Retention ni har doim o‘rtacha emas, ro‘yxatdan o‘tgan oy/hafta bo‘yicha (Cohort) o‘lchang." }
+        ],
+        formula: "LTV = (ARPA × Gross Margin%) ÷ Monthly Churn%\nCAC Payback = CAC ÷ (ARPA × Gross Margin%)\nNRR = (Beg MRR + Expansion − Contraction − Churn) ÷ Beg MRR\nGRR = (Beg MRR − Contraction − Churn) ÷ Beg MRR  (max 100%)",
+        example: {
+          title: "Aktivatsiya va Retention xatosi",
+          text: "Yangi SaaS platformada oyiga 5,000 kishi ro‘yxatdan o‘tmoqda (yuqori vanity metric), lekin atigi 12% birinchi hisobotni yaratgan. Muammo Acquisition (reklama) da emas — onboarding va Activation bosqichida! Yangi foydalanuvchini tezroq AHA momentga olib kelish marketing byudjetini oshirishdan arzonroq."
+        },
+        antipatterns: [
+          "Jami yuklab olishlar yoki ro‘yxatdan o‘tishlar (Vanity Metrics) ni muvaffaqiyat deb hisoblash.",
+          "LTV ni Gross Margin ga ko‘paytirmasdan hisoblab, daromadni bo‘rttirib ko‘rsatish.",
+          "Yangi va eski mijozlarni aralashtirib (blended average) retention hisoblash."
+        ],
+        check: {
+          q: "Sog‘lom SaaS biznesi uchun LTV:CAC nisbati va CAC Payback odatda qanday benchmarkka ega?",
+          options: ["LTV:CAC ≈ 1:1, Payback 36 oy", "LTV:CAC ≥ 3:1, Payback < 12 oy", "LTV:CAC < 2:1, Payback 24 oy"],
+          correct: 1,
+          explain: "LTV:CAC 3:1 dan 5:1 gacha sog‘lom hisoblanadi; 3:1 dan past bo‘lsa biznes zarar ko‘rish ehtimoli yuqori, 5:1 dan yuqori bo‘lsa o‘sishga yetarli sarmoya kiritilmayotgan bo‘lishi mumkin."
+        }
+      },
+      {
+        id: 6,
+        title: "Ilmiy Eksperiment: Gipoteza va A/B Testing",
+        tag: "Statistika",
+        duration: "8 daq",
+        source: "Kohavi, Tang & Xu — Trustworthy Online Controlled Experiments (2020)",
+        summary: "A/B test — mahsulot menejmentidagi 'laboratoriya mikroskopi'. U 'Kimning ovozi baland?' (HiPPO) bahsini sabab-oqibatli statistik dalil bilan almashtiradi.",
+        concepts: [
+          { h: "Gipoteza va Metrikalar turlari", p: "Har bir testda: 1) Primary (OEC) metrika — qaror qabul qiluvchi bitta ko‘rsatkich, 2) Guardrail metrikalar — buzilmasligi shart bo‘lgan cheklovlar (masalan, sahifa yuklanish tezligi, xatoliklar, shikoyatlar)." },
+          { h: "Statistik ahamiyat (α), Power (1−β) va MDE", p: "α=0.05 (95% ishonch) — yolg‘on ijobiy xato (Type I) ehtimoli. Power=80% — haqiqiy o‘zgarishni payqash ehtimoli. MDE (Minimum Detectable Effect) — biz uchun biznes nuqtai nazaridan muhim bo‘lgan eng kichik o‘sish." },
+          { h: "Peeking va Sample Ratio Mismatch (SRM)", p: "Test tugamasdan har kuni p-value ga qarab to‘xtatish yolg‘on g‘alabalarni 26.1% gacha oshiradi. SRM (50/50 o‘rniga 51.5/48.5 bo‘lib ketishi) esa texnik xatolik belgisi — SRM chiqsa test natijasi yaroqsiz!" }
+        ],
+        formula: "4% konversiyada +10% nisbiy o‘sishni (4.0% → 4.4%) aniqlash:\n95% ishonch, 80% quvvat → ~39,500 foydalanuvchi / har bir guruhga (exact z-test)!",
+        example: {
+          title: "To‘lov tugmasi rangi emas, to‘lov oqimi testi",
+          text: "Gipoteza: 'Agar to‘lov sahifasida karta ma’lumotlarini saqlash imkoniyatini standart yoqsak, takroriy xaridlar konversiyasi 8% ga oshadi, chunki foydalanuvchilar har safar 16 raqam kiritishda to‘xtab qolmoqda.' Guardrail metrika: to‘lovdan keyingi qaytarish (refund) va qo‘llab-quvvatlash murojaatlari oshmasligi."
+        },
+        antipatterns: [
+          "Test 3-kuni p=0.03 ko‘rsatishi bilanoq muddatidan oldin yakunlash (Peeking).",
+          "Bir vaqtning o‘zida 10 ta metrikaga qarab, tasodifan bittasi ijobiy chiqsa g‘alaba deb e’lon qilish (Multiple Testing).",
+          "SRM (taqsimot nisbati buzilishi) ni tekshirmasdan qaror qabul qilish."
+        ],
+        check: {
+          q: "A/B testda 50/50 taqsimot o‘rniga A guruhda 10,000, B guruhda 9,300 foydalanuvchi yig‘ilgan (p < 0.001). Nima qilish kerak?",
+          options: ["B guruh yaxshi konversiya bersa, darhol joriy etish", "SRM aniqlandi: natijaga ishonmaslik va texnik xatoni (bug/tracking) tekshirish", "Testni yana 2 kun davom ettirish"],
+          correct: 1,
+          explain: "Sample Ratio Mismatch (SRM) ma’lumot yig‘ish, bot filtri yoki redirect xatosidan dalolat beradi. Bunday testning konversiya natijalari mutlaqo noto‘g‘ri bo‘ladi."
+        }
+      },
+      {
+        id: 7,
+        title: "AI Davrida Zamonaviy PM va Strategiya",
+        tag: "Strategiya",
+        duration: "6 daq",
+        source: "Zamonaviy AI Product Management (2025–2026)",
+        summary: "AI asboblari PM ishini (tahlil, prototiplash, intervyu sintez qilish) tezlashtiradi, lekin haqiqiy mijoz dalili va strategik hukm o‘rnini bosa olmaydi.",
+        concepts: [
+          { h: "GIGO xavfi (Garbage In, Garbage Out)", p: "2026 yilda ko‘plab jamoalar real mijozlar o‘rniga 'AI-generated buyer persona' lar bilan eksperiment qilishga urinmoqda. Bu mavjud bo‘lmagan auditoriya uchun optimallashtirish xavfini tug‘diradi." },
+          { h: "AI mahsulotlar uchun yangi metrikalar (Evals)", p: "An’anaviy deterministik koddan farqli ravishda LLM/AI ehtimoliy (probabilistic) ishlaydi. Shuning uchun PM: Hallucination rate, Task completion, Human override rate, Latency va Cost-per-task metrikalarini boshqarishi shart." },
+          { h: "OKR va Outcome-Driven Roadmapping", p: "Roadmapda qat’iy sanalar bilan 'funksiya ro‘yxati' emas, balki 'Now / Next / Later' formatida yechiladigan muammolar va OKR (Objective + Key Results) qo‘yiladi." }
+        ],
+        formula: "AI Mahsulot qiymati = (Aniq yechilgan vazifalar × Tejalgan vaqt) − (Xatolik xarajati + API narxi)",
+        example: {
+          title: "E-commerce uchun AI yordamchi",
+          text: "Yomon yondashuv: 'Raqobatchilarda chatbot bor, biz ham GPT ulaymiz'. Ilmiy yondashuv: Avval mijozlar qaysi savollarni eng ko‘p berishini tahlil qilish, 50 ta real savoldan Golden Eval Set tuzish, Wizard-of-Oz testi bilan qiymatni tekshirish va noto‘g‘ri javobda darhol operatorga o‘tkazuvchi fallback UX yaratish."
+        },
+        antipatterns: [
+          "Haqiqiy foydalanuvchilar bilan gaplashmasdan faqat AI yaratgan 'persona' larga ishonish.",
+          "AI funksiyani golden evaluation to‘plamisiz (o‘lchovsiz) ishga tushirish.",
+          "Roadmapda 12 oy oldindan funksiyalar va aniq sanalarni qotirib qo‘yish."
+        ],
+        check: {
+          q: "AI davrida Product Managementda 'GIGO effekti' nimani anglatadi?",
+          options: ["GPU resurslarining yetishmasligi", "Tasdiqlanmagan zaif kirish ma’lumoti (masalan, soxta AI persona) → noto‘g‘ri qaror", "Google Analytics integratsiyasi xatosi"],
+          correct: 1,
+          explain: "Garbage In, Garbage Out (GIGO): agar tadqiqot yuzaki bo‘lsa yoki real mijoz o‘rniga AI fantaziyalari ishlatilsa, natijalar va xulosalar ham yaroqsiz bo‘ladi."
+        }
+      }
+    ];
+
+    const CASE_STUDIES = [
+      {
+        id: 1,
+        title: "Fintech: Aktivatsiya tushib ketishi",
+        difficulty: "O‘rta",
+        context: "Siz O‘zbekistondagi yangi to‘lov ilovasining PMisiz. Marketing kampaniyasidan so‘ng ilovani yuklab olishlar 3 barobar oshdi (oyiga 30,000), lekin birinchi muvaffaqiyatli to‘lovni amalga oshirganlar ulushi 38% dan 14% ga tushib ketdi. Marketing direktori 'yaxshi o‘sish bor, reklama byudjetini yana 2 barobar oshiraylik' demoqda.",
+        metrics: [
+          { k: "Yuklab olishlar", v: "30,000 (+200%)" },
+          { k: "1-to‘lov (Activation)", v: "14% (−24%)" },
+          { k: "CAC", v: "$1.80" },
+          { k: "Karta qo‘shish bosqichida chiqish", v: "71%" }
+        ],
+        question: "PM sifatida birinchi navbatda qaysi qarorni qabul qilasiz?",
+        options: [
+          {
+            label: "Marketing byudjetini 2 barobar oshirish, chunki yuklab olishlar yaxshi o‘smoqda.",
+            ok: false,
+            fb: "Noto‘g‘ri. 'Teshik chelak' (leaky bucket) ga ko‘proq suv quyish faqat CAC xarajatini oshiradi. Yuklab olish — vanity metric, Activation esa tushib ketgan."
+          },
+          {
+            label: "Reklama o‘sishini vaqtincha to‘xtatib/cheklab, yangi kanallar sifatini va karta qo‘shish (71% drop-off) bosqichini sifat+miqdoriy tahlil qilish.",
+            ok: true,
+            fb: "Ajoyib! Siz 2 ta muhim ilmiy gipotezani tekshirasiz: (1) Marketing sifatli bo‘lmagan auditoriya olib kelayaptimi (cohort tahlil)? (2) Karta ulash/SMS OTP da texnik yoki UX muammo bormi? Activation ni tuzatish marketingni oshirishdan ancha foydali."
+          },
+          {
+            label: "Hamma foydalanuvchilarga bonus pul tarqatish funksiyasini shoshilinch yaratish.",
+            ok: false,
+            fb: "Xavfli. Muammoning sababini bilmasdan chegirma tarqatish Unit Economics ni buzadi va haqiqiy UX/texnik xatoni yashiradi."
+          },
+          {
+            label: "Ilovaga yangi keshbek va gamifikatsiya qo‘shish uchun 2 oylik sprint boshlash.",
+            ok: false,
+            fb: "Noto‘g‘ri. Yangi funksiyalar muammoni hal qilmaydi, chunki foydalanuvchilar asosiy qadam (karta qo‘shish) dan o‘ta olmayapti."
+          }
+        ]
+      },
+      {
+        id: 2,
+        title: "CEO ning shoshilinch g‘oyasi (HiPPO)",
+        difficulty: "O‘rta",
+        context: "Marketplace kompaniyasining CEO si dushanba kuni uchrashuvda: 'Raqobatchimiz ilovasida jonli video-efir orqali sotish (Live Shopping) funksiyasini ko‘rdim. Hamma narsani to‘xtatib, shu oy oxirigacha bizda ham qilinglar!' dedi. Baholash bo‘yicha bu funksiyaga 3 oy muhandislik vaqti va katta server xarajati kerak.",
+        metrics: [
+          { k: "Jamoa quvvati", v: "3 oy Effort" },
+          { k: "Sotuvchilar so‘rovi", v: "0 ta so‘rov" },
+          { k: "Asosiy muammo", v: "Yetkazib berish kechikishi" },
+          { k: "Confidence", v: "Past (<30%)" }
+        ],
+        question: "Dalillarga asoslangan PM sifatida CEO ga qanday javob berasiz?",
+        options: [
+          {
+            label: "CEO bilan bahslashmay darhol 3 oylik loyihani sprintga kiritish.",
+            ok: false,
+            fb: "Noto‘g‘ri. Bu 'HiPPO' (Highest Paid Person's Opinion) ga bo‘ysunib, Feature Factory ga aylanishdir. Value va Viability risklari tekshirilmagan."
+          },
+          {
+            label: "'Bu yomon g‘oya, raqobatchidan ko‘chirish kerak emas' deb keskin rad etish.",
+            ok: false,
+            fb: "Noto‘g‘ri. Shaxsiy fikrni boshqa shaxsiy fikr bilan urishtirish samarasiz va ishonchni yo‘qotadi."
+          },
+          {
+            label: "G‘oyani qabul qilgan holda 4 Katta Riskni ko‘rsatib, 3 oy o‘rniga 1 haftalik arzon tajriba (10 sotuvchi bilan intervyu + Telegram/Instagram Live pilot) taklif qilish.",
+            ok: true,
+            fb: "Mukammal yondashuv! Siz CEO ga hurmat bilan opportunity cost ni (kechiktiriladigan boshqa maqsadlarni) ko‘rsatasiz va texnik kod yozmasdan eng arzon 'Value Risk' testini taklif qilasiz."
+          },
+          {
+            label: "Texnik arxitektura hujjatini yozishni boshlab, 1 oy ichida MVP chiqarish.",
+            ok: false,
+            fb: "Hali ham Value Risk tekshirilmagan. 1 oylik MVP ham 1 haftalik pilotdan ancha qimmat."
+          }
+        ]
+      },
+      {
+        id: 3,
+        title: "Muddatidan oldin to‘xtatilgan A/B test",
+        difficulty: "Yuqori",
+        context: "EdTech platformada yangi narx sahifasini A/B test qilyapsiz. Oldindan hisoblangan sample size — har bir guruhga 15,000 foydalanuvchi (taxminan 14 kun). Ammo 3-kuni (har guruhda 3,100 kishi) dashboard p = 0.032 va +14% konversiya o‘sishini ko‘rsatmoqda. Dizayner va dasturchi: 'Aniq yutdik, bugun hamma uchun chiqaraylik!' demoqda.",
+        metrics: [
+          { k: "Reja / Hozirgi", v: "15,000 / 3,100" },
+          { k: "Muddat", v: "3-kun (14 kundan)" },
+          { k: "p-value (hozir)", v: "0.032" },
+          { k: "Guardrail (refund)", v: "Hali o‘lchanmagan" }
+        ],
+        question: "Qaysi qaror ilmiy jihatdan eng to‘g‘ri?",
+        options: [
+          {
+            label: "Testni darhol to‘xtatib, B variantni 100% foydalanuvchiga joriy etish.",
+            ok: false,
+            fb: "Jiddiy statistik xato! Bu Peeking muammosi. Evan Miller (2010) tadqiqotiga ko‘ra, erta to‘xtatish false positive xavfini 5% dan 26.1% gacha oshiradi."
+          },
+          {
+            label: "Testni oldindan belgilangan 14 kun va 15,000 foydalanuvchi / guruhgacha davom ettirish; hafta kunlari siklini va guardrail (refund) ko‘rsatkichini ham tekshirish.",
+            ok: true,
+            fb: "To‘g‘ri! 3-kunda hafta oxiri/boshi sikli ham, Novelty Effect ham, kechiktirilgan guardrail metrikalar (masalan, 7 kunlik refund) ham ko‘rinmaydi. Sabr — A/B testingning asosiy qoidasi."
+          },
+          {
+            label: "Trafikning 90% ini B ga, 10% ini A ga o‘tkazish.",
+            ok: false,
+            fb: "Noto‘g‘ri. Tajriba o‘rtasida taqsimotni o‘zgartirish Simpson paradoksi va ma’lumot buzilishiga olib keladi."
+          },
+          {
+            label: "A/B testni bekor qilib, 5 ta do‘stdan so‘rab qaror qilish.",
+            ok: false,
+            fb: "Noto‘g‘ri. Kichik shaxsiy fikrlar statistik tajribani almashtira olmaydi."
+          }
+        ]
+      },
+      {
+        id: 4,
+        title: "Yirik mijoz va Roadmap ziddiyati (B2B SaaS)",
+        difficulty: "Yuqori",
+        context: "B2B SaaS mahsulotingizning 120 ta kichik/o‘rta mijozlari bor. Lekin eng yirik mijoz (jami daromadning 18%) maxsus 'Excelga 14 xil maxsus formatda eksport' funksiyasini talab qilmoqda, aks holda shartnomani uzaytirmasligini aytmoqda. Bu funksiyani qurish choraklik rejaning 40% vaqtini oladi.",
+        metrics: [
+          { k: "Yirik mijoz ulushi", v: "18% MRR" },
+          { k: "Boshqa mijozlar", v: "120 ta kompaniya" },
+          { k: "Effort", v: "Chorakning 40%" },
+          { k: "Asosiy muammo", v: "Buxgalteriya integratsiyasi" }
+        ],
+        question: "Eng kuchli strategik PM qanday yo‘l tutadi?",
+        options: [
+          {
+            label: "Hech narsani o‘ylamasdan hamma 14 xil formatni maxsus kodlab berish.",
+            ok: false,
+            fb: "Xavfli. Mahsulot bitta mijoz uchun 'custom software' ga aylanib qoladi, texnik qarz oshadi va qolgan 120 mijoz qiymat ololmaydi."
+          },
+          {
+            label: "Yirik mijoz bilan JTBD suhbati o‘tkazib asl muammoni (buxgalteriya integratsiyasi) aniqlash va hammaga foydali yagona yechim (masalan, API / standart CSV shablon + vaqtinchalik yordam) taklif qilish.",
+            ok: true,
+            fb: "Zo‘r strategik qaror! Biznes barqarorligi (18% MRR) ni ham himoya qilasiz, lekin mahsulotni bitta mijozning maxsus talabiga bo‘ysundirmaysiz. Asl 'Job' ko‘pincha so‘ralgan funksiyadan oddiyroq bo‘ladi."
+          },
+          {
+            label: "Mijozni e’tiborsiz qoldirib, ketishiga ruxsat berish.",
+            ok: false,
+            fb: "18% MRR ni bir zumda yo‘qotish — Business Viability riskini e’tiborsiz qoldirishdir."
+          },
+          {
+            label: "Hamma mijozlar uchun shu 14 ta formatni bepul ishlab chiqish.",
+            ok: false,
+            fb: "Boshqa 120 mijoz bunga muhtojligi tasdiqlanmagan."
+          }
+        ]
+      },
+      {
+        id: 5,
+        title: "E-commerce uchun AI Chatbot g‘oyasi",
+        difficulty: "O‘rta",
+        context: "Kompaniya asoschisi: 'Mijozlarni qo‘llab-quvvatlashga oyiga 8,000 murojaat kelmoqda. Keling, LLM AI Chatbot qo‘yamiz — operatorlarni 70% ga qisqartiramiz!' dedi. Siz esa AI xato narx yoki noto‘g‘ri qaytarish siyosatini aytib brendga zarar yetkazishidan xavotirdasiz.",
+        metrics: [
+          { k: "Oylik murojaatlar", v: "8,000 ta" },
+          { k: "Eng ko‘p savollar", v: "Buyurtma holati (55%)" },
+          { k: "Xato javob xavfi", v: "Yuqori (moliyaviy)" },
+          { k: "Golden Eval Set", v: "Mavjud emas" }
+        ],
+        question: "AI mahsulot menejeri sifatida eng ilmiy birinchi qadam nima?",
+        options: [
+          {
+            label: "Darhol barcha 8,000 murojaatni AI chatbotga topshirib, operatorlarni kamaytirish.",
+            ok: false,
+            fb: "Juda xavfli! Hallucination (xato javoblar) va moliyaviy zarar katta bo‘ladi."
+          },
+          {
+            label: "Eng ko‘p takrorlanadigan 55% ('buyurtma qayerda?') savolini avval deterministik avtomatlashtirish, AI uchun esa Golden Eval Set tuzib, 'operatorga yordamchi' (co-pilot) rejimida sinash.",
+            ok: true,
+            fb: "Mukammal! AI ni har doim eng xavfsiz va o‘lchanadigan bosqichdan boshlang: 55% savolga AI shart ham emas (oddiy API integratsiya). Murakkab savollarda esa avval AI taklif yozadi, operator tasdiqlaydi — shu bilan eval to‘plami va sifat nazorati yig‘iladi."
+          },
+          {
+            label: "AI yaratgan sintetik foydalanuvchi suhbatlari bilan test qilib, hammaga chiqarish.",
+            ok: false,
+            fb: "Bu GIGO xatosi! Real foydalanuvchi savollari va shevalari sintetik ma’lumotdan farq qiladi."
+          },
+          {
+            label: "AI texnologiyasidan butunlay voz kechish.",
+            ok: false,
+            fb: "Keraksiz konservativ qaror. To‘g‘ri boshqarilsa AI qo‘llab-quvvatlash sifatini va tezligini oshirishi mumkin."
+          }
+        ]
+      }
+    ];
+
+    const MOM_TEST_QUESTIONS = [
+      {
+        q: "“Bizning yangi rejalashtirish ilovamiz sizga yoqadimi?”",
+        good: false,
+        why: "Yomon. Odamlar xushmuomalalik uchun 'ha' deyishadi. O‘z g‘oyangiz haqida emas, ularning hayoti haqida so‘rang."
+      },
+      {
+        q: "“Oxirgi marta byudjetingizni hisoblashda qaysi bosqichda qiynaldingiz? Jarayonni ko‘rsatib bera olasizmi?”",
+        good: true,
+        why: "Yaxshi! O‘tmishdagi aniq voqea va real xatti-harakatni so‘rayapti."
+      },
+      {
+        q: "“Agar bu funksiya oyiga $10 tursa, sotib olarmidingiz?”",
+        good: false,
+        why: "Yomon. Kelajak haqidagi va’dalar deyarli hech qachon real xaridni bildirmaydi."
+      },
+      {
+        q: "“Hozir bu muammoni hal qilish uchun qanday vosita yoki usulga pul to‘layapsiz (yoki vaqt sarflayapsiz)?”",
+        good: true,
+        why: "Yaxshi! Haqiqiy xarajat va mavjud alternativlarni (willingness to pay) ochib beradi."
+      },
+      {
+        q: "“Bizneslar uchun qulay hisobot ilovasi kerak deb o‘ylaysizmi?”",
+        good: false,
+        why: "Yomon. Yo‘naltiruvchi (leading) va juda umumiy savol — javob beruvchidan 'ha' ni kutyapsiz."
+      },
+      {
+        q: "“Oxirgi bir oy ichida yetkazib berish kechikkan holat bo‘ldimi? O‘shanda nima qildingiz?”",
+        good: true,
+        why: "Yaxshi! Muammoning chastotasi va mijozning real reaksiyasini aniqlaydi."
+      }
+    ];
+
+    const QUIZ_QUESTIONS = [
+      { topic: "Asoslar & Discovery", q: "Marty Cagan (SVPG) ga ko‘ra, 'Product Trio' qaysi 3 roldan iborat?", opts: ["CEO, CFO, CMO", "Product Manager, Product Designer, Tech Lead (Muhandis)", "PM, HR, Marketing", "QA, DevOps, Sales"], ans: 1, exp: "Product Trio — PM (value & viability), Designer (usability) va Tech Lead (feasibility) birgalikda discovery qilishi." },
+      { topic: "Asoslar & Discovery", q: "Teresa Torresning Continuous Discovery modelida mijozlar bilan suhbat qanchalik tez-tez o‘tkazilishi kerak?", opts: ["Yiliga bir marta katta tadqiqot", "Har chorakda bir marta", "Kamida haftasiga bir marta", "Faqat relizdan keyin"], ans: 2, exp: "Doimiy haftalik aloqa (weekly touchpoint) qarorlarni doimo yangi dalillarga tayantiradi." },
+      { topic: "Asoslar & Discovery", q: "JTBD (Jobs-to-be-Done) nazariyasining asosiy g‘oyasi nima?", opts: ["Foydalanuvchilar eng ko‘p tugmali ilovani tanlaydi", "Odamlar mahsulotni hayotidagi muayyan vazifani bajarish uchun 'ishga yollaydi'", "Demografiya har doim xulq-atvordan muhimroq", "Barcha mijozlar faqat arzon narxni tanlaydi"], ans: 1, exp: "Clayton Christensen ta’rifiga ko‘ra, odamlar o‘z maqsadiga erishish (make progress) uchun mahsulotni 'hire' qiladi." },
+      { topic: "Asoslar & Discovery", q: "Outcome vs Output farqi qaysi javobda to‘g‘ri ko‘rsatilgan?", opts: ["Output — chiqarilgan funksiya; Outcome — mijoz xatti-harakatidagi o‘lchanadigan o‘zgarish", "Output — daromad; Outcome — kod qatorlari soni", "Ular bir xil ma’noni anglatadi", "Outcome faqat dizayn bilan bog‘liq"], ans: 0, exp: "Masalan: 'Chat yaratdik' — Output. 'Qo‘llab-quvvatlashga qo‘ng‘iroqlar 25% kamaydi' — Outcome." },
+      { topic: "Prioritization", q: "RICE formulasida qaysi ko‘rsatkich maxrajda (bo‘luvchida) turadi?", opts: ["Reach", "Impact", "Confidence", "Effort"], ans: 3, exp: "RICE = (Reach × Impact × Confidence) / Effort. Qancha kam mehnat talab qilsa, ball shuncha yuqori chiqadi." },
+      { topic: "Prioritization", q: "Kano modelida vaqt o‘tishi bilan 'Attractive' (kutilmagan quvonch) funksiyalar nimaga aylanadi?", opts: ["Reverse (teskari)", "Must-be (oddiy asosiy talab)", "Indifferent (befarq)", "Doim Delighter bo‘lib qoladi"], ans: 1, exp: "Bozordagi raqobat va mijoz ko‘nikmasi sababli kechagi innovatsiya (masalan, smartfonda Wi-Fi) bugun Must-be ga aylanadi." },
+      { topic: "Prioritization", q: "Reliz muddati qat’iy belgilangan loyihada qaysi prioritization usuli eng qulay?", opts: ["MoSCoW (Must, Should, Could, Won’t)", "Kano so‘rovnomasi", "A/B testing", "North Star"], ans: 0, exp: "MoSCoW qat’iy deadline sharoitida eng zarur doirani (scope) tezkor kelishib olish uchun ishlatiladi." },
+      { topic: "Metrikalar & Unit Economics", q: "AARRR (Pirate Metrics) da 'Activation' bosqichi nimani anglatadi?", opts: ["Reklamani ko‘rganlar soni", "Shunchaki akkaunt ochish", "Foydalanuvchining ilk qiymatni (AHA moment) his qilishi", "Do‘stini taklif qilishi"], ans: 2, exp: "Ro‘yxatdan o‘tish — bu mehnat (effort), qiymat emas. Activation — real foydani birinchi marta olish." },
+      { topic: "Metrikalar & Unit Economics", q: "Net Revenue Retention (NRR) 115% bo‘lsa, bu nimani bildiradi?", opts: ["Kompaniya 15% mijozlarini yo‘qotgan", "Mavjud mijozlardan kelgan kengayish (expansion) churn dan 15% ko‘p bo‘lgan", "CAC 15% ga oshgan", "Gross Margin 115%"], ans: 1, exp: "NRR > 100% bo‘lsa, yangi mijoz olmasangiz ham daromadingiz mavjud mijozlar hisobiga o‘sib boradi." },
+      { topic: "Metrikalar & Unit Economics", q: "Qaysi formula LTV ni to‘g‘ri hisoblaydi (SaaS uchun)?", opts: ["ARPA × CAC", "(ARPA × Gross Margin%) ÷ Monthly Churn%", "Monthly Churn ÷ ARPA", "MRR × Referral Rate"], ans: 1, exp: "LTV foydani o‘lchashi uchun yalpi marja (Gross Margin%) bilan hisoblanishi shart." },
+      { topic: "Metrikalar & Unit Economics", q: "Google HEART frameworkida 'T' harfi nimani anglatadi?", opts: ["Traffic", "Time on page", "Task Success (vazifaning muvaffaqiyatli bajarilishi)", "Turnover"], ans: 2, exp: "HEART: Happiness, Engagement, Adoption, Retention, Task Success." },
+      { topic: "A/B Testing & Statistika", q: "Microsoft, Bing va Google tajribalarida g‘oyalarning qancha qismi asosiy metrikani yaxshilagan (Kohavi et al., 2020)?", opts: ["90–95%", "70–80%", "Taxminan 10–33%", "5% dan kam"], ans: 2, exp: "Haqiqat shuki, ko‘p g‘oyalar (2/3 dan 9/10 gacha) ishlamaydi — aynan shuning uchun eksperiment madaniyati zarur." },
+      { topic: "A/B Testing & Statistika", q: "A/B testda 'Guardrail metrika' nima uchun kerak?", opts: ["Asosiy metrikani sun’iy oshirish uchun", "O‘zgarish mahsulotning boshqa muhim jihatlariga (tezlik, xatolar, marja) zarar yetkazmasligini nazorat qilish uchun", "Test muddatini qisqartirish uchun", "Dizaynni baholash uchun"], ans: 1, exp: "Masalan, pop-up konversiyani oshirishi mumkin, lekin guardrail (bounce rate yoki shikoyat) yomonlashsa, o‘zgarish rad etiladi." },
+      { topic: "A/B Testing & Statistika", q: "A/B testda 'Peeking' (natijani har kuni tekshirib p<0.05 da to‘xtatish) nimaga olib keladi?", opts: ["Yolg‘on ijobiy (false positive) natijalar keskin oshishiga (~26.1%)", "Statistik quvvatning 100% bo‘lishiga", "Xatoliklarning kamayishiga", "Sample Ratio Mismatch ni bartaraf etishga"], ans: 0, exp: "Evan Miller (2010) ko‘rsatishicha, doimiy peeking 5% li xato ehtimolini 26.1% gacha ko‘taradi." },
+      { topic: "A/B Testing & Statistika", q: "Minimum Detectable Effect (MDE) qancha KICHIK bo‘lsa, kerakli namuna hajmi (sample size) qanday o‘zgaradi?", opts: ["Kamayadi", "O‘zgarmaydi", "Katta (kvadratik) oshadi", "Yarimga tushadi"], ans: 2, exp: "Kichik o‘zgarishni (masalan +2% o‘rniga +10%) ishonchli farqlash uchun ancha ko‘p foydalanuvchi talab etiladi." }
+    ];
+
+    const FLASHCARDS = [
+      { cat: "Discovery", front: "Opportunity Solution Tree (OST)", back: "Teresa Torres yaratgan 4 darajali vizual sxema: Outcome → Opportunities → Solutions → Assumption Tests.", formula: "1 Outcome → N Opportunities → 3+ Solutions" },
+      { cat: "Asoslar", front: "Product Trio", back: "PM (qiymat/biznes), Product Designer (qulaylik) va Tech Lead (texnik imkoniyat) dan iborat birgalikda discovery qiluvchi yadro jamoa.", formula: "PM + Designer + Engineer" },
+      { cat: "Asoslar", front: "4 Big Risks (SVPG)", back: "Marty Cagan bo‘yicha har bir g‘oya kodlashdan oldin yengishi shart bo‘lgan 4 risk: Value, Usability, Feasibility, Viability.", formula: "Value > Usability, Feasibility, Viability" },
+      { cat: "Discovery", front: "JTBD (Jobs-to-be-Done)", back: "Foydalanuvchilar mahsulotni xususiyati uchun emas, hayotidagi muayyan vazifani hal qilish va oldinga siljish uchun 'ishga yollaydi'.", formula: "(Push + Pull) > (Anxiety + Habit)" },
+      { cat: "Discovery", front: "The Mom Test", back: "Rob Fitzpatrickning intervyu qoidasi: g‘oyangiz haqida emas, mijozning hayoti va o‘tmishdagi real harakatlari haqida so‘rang.", formula: "O‘tmish faktlari > Kelajak va’dalari" },
+      { cat: "Prioritization", front: "RICE Scoring", back: "Intercom ishlab chiqqan ustuvorlik formulasi: Reach, Impact, Confidence va Effort asosida g‘oyalarni tartiblaydi.", formula: "(R × I × C) / Effort" },
+      { cat: "Prioritization", front: "Kano Modeli", back: "Funksiyalarni mijoz qoniqishiga ta’siri bo‘yicha Must-be, Performance va Attractive toifalariga ajratuvchi model (1984).", formula: "Functional + Dysfunctional savol" },
+      { cat: "Metrikalar", front: "North Star Metric (NSM)", back: "Foydalanuvchiga berilgan asosiy qiymatni aks ettiruvchi va uzoq muddatli o‘sishni boshqaruvchi yagona yetakchi metrika.", formula: "Mijoz qiymati ≈ Biznes o‘sishi" },
+      { cat: "Metrikalar", front: "AARRR (Pirate Metrics)", back: "Dave McClure voronkasi: Acquisition, Activation, Retention, Revenue, Referral.", formula: "AHA moment = haqiqiy Activation" },
+      { cat: "Metrikalar", front: "LTV : CAC Ratio", back: "Mijozdan olinadigan yalpi foyda (LTV) ning uni jalb qilish xarajatiga (CAC) nisbati.", formula: "Sog‘lom benchmark: 3:1 – 5:1" },
+      { cat: "Metrikalar", front: "NRR (Net Revenue Retention)", back: "Mavjud mijozlardan qolgan va expansion (upsell) bilan qo‘shilgan sof daromad foizi.", formula: "(Beg + Exp − Contr − Churn) / Beg" },
+      { cat: "Metrikalar", front: "Vanity Metric", back: "Yaxshi ko‘rinsa-da, qaror qabul qilishga yordam bermaydigan ko‘rsatkich (masalan, jami yuklab olishlar yoki ko‘rishlar).", formula: "Actionable metric ≠ Vanity metric" },
+      { cat: "Statistika", front: "MDE (Min. Detectable Effect)", back: "A/B testda statistik jihatdan ishonchli aniqlashni maqsad qilgan eng kichik amaliy o‘zgarish.", formula: "Kichik MDE → Juda katta Sample Size" },
+      { cat: "Statistika", front: "Peeking Problem", back: "A/B testni tugashidan oldin tez-tez tekshirib, birinchi p<0.05 da to‘xtatish xatosi.", formula: "False positive: 5% → 26.1%" },
+      { cat: "Statistika", front: "SRM (Sample Ratio Mismatch)", back: "Eksperiment guruhlariga foydalanuvchilar kutilgan nisbatda (masalan 50/50) tushmasligi — texnik xato signali.", formula: "Chi-square test p < 0.001 → Yaroqsiz" },
+      { cat: "Statistika", front: "HiPPO", back: "Highest Paid Person’s Opinion — dalillar o‘rniga eng yuqori maosh oluvchi rahbarning fikriga tayanib qaror qabul qilish.", formula: "HiPPO < Evidence & Experiment" }
+    ];
+
+    const GLOSSARY = [
+      { term: "A/B Testing (Split Test)", cat: "Statistika", def: "Ikki variantni tasodifiy bo‘lingan foydalanuvchi guruhlarida parallel sinab, sabab-oqibatli farqni o‘lchash.", formula: "Variant A (Control) vs B (Test)" },
+      { term: "AARRR (Pirate Metrics)", cat: "Metrikalar", def: "Foydalanuvchi siklining 5 bosqichi: Acquisition, Activation, Retention, Revenue, Referral.", formula: "" },
+      { term: "AHA Moment", cat: "Metrikalar", def: "Foydalanuvchi mahsulotning asosiy qiymatini birinchi marta anglagan va his qilgan lahza.", formula: "" },
+      { term: "CAC (Customer Acquisition Cost)", cat: "Metrikalar", def: "Bitta yangi to‘lovchi mijozni jalb qilish uchun ketgan jami marketing va sotuv xarajatlari.", formula: "Total S&M / New Customers" },
+      { term: "CAC Payback Period", cat: "Metrikalar", def: "Mijoz jalb qilish xarajati uning yalpi foydasi bilan necha oyda qoplanishi.", formula: "CAC / (ARPA × Gross Margin%)" },
+      { term: "Churn Rate", cat: "Metrikalar", def: "Ma’lum davr ichida mahsulotdan voz kechgan mijozlar yoki yo‘qotilgan MRR foizi.", formula: "Lost / Starting × 100%" },
+      { term: "Cohort Analysis", cat: "Metrikalar", def: "Foydalanuvchilarni ro‘yxatdan o‘tgan vaqti yoki harakati bo‘yicha guruhlab retention ni o‘lchash.", formula: "" },
+      { term: "Continuous Discovery", cat: "Discovery", def: "Product Trio ning har hafta mijozlar bilan gaplashib, g‘oyalarni uzluksiz sinash odati.", formula: "" },
+      { term: "Cost of Delay", cat: "Prioritization", def: "Muayyan funksiyani kechiktirish tufayli kompaniya yo‘qotadigan moliyaviy qiymat.", formula: "CD3 = Delay Cost / Duration" },
+      { term: "Dual-Track Agile", cat: "Strategiya", def: "Discovery (tadqiqot) va Delivery (ishlab chiqish) jarayonlarini parallel olib borish.", formula: "" },
+      { term: "Feature Factory", cat: "Strategiya", def: "Natijani (outcome) o‘lchamasdan, faqat tez funksiya chiqarishga (output) berilib ketgan jamoa.", formula: "" },
+      { term: "GIGO (Garbage In, Garbage Out)", cat: "Statistika", def: "Noto‘g‘ri yoki tekshirilmagan kirish ma’lumotlari asosida xato xulosa chiqish tamoyili.", formula: "" },
+      { term: "GRR (Gross Revenue Retention)", cat: "Metrikalar", def: "Expansion ni hisobga olmasdan mavjud daromadning necha foizi saqlanib qolgani (max 100%).", formula: "(Beg − Contr − Churn) / Beg" },
+      { term: "Guardrail Metric", cat: "Statistika", def: "Tajriba davomida yomonlashib ketmasligi shart bo‘lgan himoya ko‘rsatkichi (tezlik, xatolar, refund).", formula: "" },
+      { term: "HEART Framework", cat: "Metrikalar", def: "Google UX o‘lchov tizimi: Happiness, Engagement, Adoption, Retention, Task Success.", formula: "" },
+      { term: "HiPPO", cat: "Strategiya", def: "Highest Paid Person’s Opinion — dalil o‘rniga eng katta rahbar fikri bilan qaror qilish.", formula: "" },
+      { term: "JTBD (Jobs-to-be-Done)", cat: "Discovery", def: "Mijoz mahsulotni hayotidagi qanday vazifani bajarish uchun 'ishga yollashini' o‘rganuvchi metod.", formula: "" },
+      { term: "Kano Model", cat: "Prioritization", def: "Xususiyatlarni Must-be, Performance, Attractive, Indifferent va Reverse toifalariga ajratadi.", formula: "" },
+      { term: "LTV (Lifetime Value)", cat: "Metrikalar", def: "Bitta mijoz ketgunga qadar keltiradigan jami yalpi foyda.", formula: "(ARPA × Margin%) / Churn%" },
+      { term: "MDE (Min. Detectable Effect)", cat: "Statistika", def: "A/B testda aniqlash uchun muhim bo‘lgan eng kichik real o‘zgarish.", formula: "" },
+      { term: "MoSCoW", cat: "Prioritization", def: "Talablarni Must have, Should have, Could have, Won’t have ga bo‘lish modeli.", formula: "" },
+      { term: "MVP (Minimum Viable Product)", cat: "Discovery", def: "Eng xatarli gipotezani minimal xarajat bilan tekshiruvchi eng sodda mahsulot shakli.", formula: "" },
+      { term: "NRR (Net Revenue Retention)", cat: "Metrikalar", def: "Expansion va churn ni hisobga olgan holda mavjud mijozlar daromadining o‘zgarishi.", formula: "(Beg + Exp − Contr − Churn) / Beg" },
+      { term: "OKR", cat: "Strategiya", def: "Objectives & Key Results — maqsad va uni o‘lchovchi asosiy natijalar tizimi.", formula: "" },
+      { term: "Opportunity Solution Tree", cat: "Discovery", def: "Outcome ni mijoz imkoniyatlari, yechimlar va testlar bilan bog‘lovchi daraxt sxemasi.", formula: "" },
+      { term: "p-value", cat: "Statistika", def: "Agar haqiqiy farq bo‘lmasa, kuzatilgan natija tasodifan yuzaga kelish ehtimoli.", formula: "p < 0.05 (95% ishonch)" },
+      { term: "RICE", cat: "Prioritization", def: "Reach, Impact, Confidence va Effort bo‘yicha backlogni tartiblash formulasi.", formula: "(R × I × C) / E" },
+      { term: "SRM (Sample Ratio Mismatch)", cat: "Statistika", def: "A/B test guruhlariga trafik kutilgan nisbatda taqsimlanmasligi (texnik xato belgisi).", formula: "χ² test" }
+    ];
+
+    const BOOKS = [
+      { title: "INSPIRED", author: "Marty Cagan", year: "2017", note: "Product Operating Model, empowered jamoalar va 4 Katta Risk asoslari." },
+      { title: "Continuous Discovery Habits", author: "Teresa Torres", year: "2021", note: "Haftalik mijoz suhbatlari, Product Trio va Opportunity Solution Tree." },
+      { title: "Trustworthy Online Controlled Experiments", author: "Kohavi, Tang & Xu", year: "2020", note: "A/B testing statistikasi, SRM, OEC va Guardrail metrikalar ensiklopediyasi." },
+      { title: "The Mom Test", author: "Rob Fitzpatrick", year: "2013", note: "Mijozlardan yolg‘on maqtov emas, haqiqiy dalil olish bo‘yicha amaliy qo‘llanma." },
+      { title: "Competing Against Luck", author: "Clayton Christensen", year: "2016", note: "Jobs-to-be-Done (JTBD) nazariyasining ilmiy va amaliy bayoni." },
+      { title: "The Lean Startup", author: "Eric Ries", year: "2011", note: "Build–Measure–Learn sikli, MVP va Validated Learning tamoyillari." },
+      { title: "Escaping the Build Trap", author: "Melissa Perri", year: "2018", note: "Feature Factory tuzog‘idan chiqib, Outcome-driven strategiyaga o‘tish." },
+      { title: "The Lean Product Playbook", author: "Dan Olsen", year: "2015", note: "Product-Market Fit piramidasi va qiymat taklifini sinash bosqichlari." }
+    ];
+
+    const DEFAULT_RICE = [
+      { id: 1, name: "1-bosishda takroriy to‘lov", reach: 4500, impact: 2, confidence: 0.8, effort: 1.5 },
+      { id: 2, name: "Onboarding qadamlarini 5 → 2 ga qisqartirish", reach: 6000, impact: 2, confidence: 1, effort: 2.0 },
+      { id: 3, name: "Qorong‘u rejim (Dark mode)", reach: 9000, impact: 0.5, confidence: 1, effort: 1.5 },
+      { id: 4, name: "AI moliyaviy maslahatchi beta", reach: 2000, impact: 3, confidence: 0.5, effort: 4.0 }
+    ];
+
+    // =========================================================================
+    // STATE & PERSISTENCE
+    // =========================================================================
+    const STORAGE_KEY = "pm_ilmiy_lab_v1";
+
+    function loadState() {
+      try {
+        const raw = localStorage.getItem(STORAGE_KEY);
+        if (raw) {
+          const parsed = JSON.parse(raw);
+          return {
+            completedLessons: Array.isArray(parsed.completedLessons) ? parsed.completedLessons : [],
+            solvedCases: parsed.solvedCases && typeof parsed.solvedCases === "object" ? parsed.solvedCases : {},
+            momAnswers: parsed.momAnswers && typeof parsed.momAnswers === "object" ? parsed.momAnswers : {},
+            bestQuizPct: typeof parsed.bestQuizPct === "number" ? parsed.bestQuizPct : null,
+            masteredCards: Array.isArray(parsed.masteredCards) ? parsed.masteredCards : [],
+            riceFeatures: Array.isArray(parsed.riceFeatures) && parsed.riceFeatures.length ? parsed.riceFeatures : [...DEFAULT_RICE],
+            xp: typeof parsed.xp === "number" ? parsed.xp : 0
+          };
+        }
+      } catch (e) {}
+      return {
+        completedLessons: [],
+        solvedCases: {},
+        momAnswers: {},
+        bestQuizPct: null,
+        masteredCards: [],
+        riceFeatures: [...DEFAULT_RICE],
+        xp: 0
+      };
+    }
+
+    let state = loadState();
+    let activeTab = "overview";
+    let activeLessonId = 1;
+    let activeCaseId = 1;
+    let activeLab = "rice";
+    let selectedRisk = "value";
+
+    // Quiz state
+    let quizTopic = "Hammasi";
+    let quizPool = [];
+    let quizIdx = 0;
+    let quizScore = 0;
+    let quizAnswered = false;
+    let quizWrong = [];
+    let quizFinished = false;
+
+    // Flashcard state
+    let cardOrder = FLASHCARDS.map((_, i) => i);
+    let cardIdx = 0;
+    let cardFlipped = false;
+
+    function saveState() {
+      try { localStorage.setItem(STORAGE_KEY, JSON.stringify(state)); } catch (e) {}
+      updateHeaderAndOverview();
+    }
+
+    function addXP(amount) {
+      state.xp += amount;
+      saveState();
+    }
+
+    function getLevel(xp) {
+      if (xp >= 700) return { name: "Head of Product", short: "Head of Product" };
+      if (xp >= 450) return { name: "Senior PM", short: "Senior PM" };
+      if (xp >= 250) return { name: "Middle PM", short: "Middle PM" };
+      if (xp >= 100) return { name: "Junior PM", short: "Junior PM" };
+      return { name: "Boshlang‘ich PM", short: "Boshlang‘ich" };
+    }
+
+    function escapeHtml(str) {
+      return String(str)
+        .replace(/&/g, "&amp;")
+        .replace(/</g, "&lt;")
+        .replace(/>/g, "&gt;")
+        .replace(/"/g, "&quot;");
+    }
+
+    function resetAllProgress() {
+      if (!confirm("Barcha dars, test va XP natijalarini o‘chirishni xohlaysizmi?")) return;
+      state = {
+        completedLessons: [],
+        solvedCases: {},
+        momAnswers: {},
+        bestQuizPct: null,
+        masteredCards: [],
+        riceFeatures: [...DEFAULT_RICE],
+        xp: 0
+      };
+      saveState();
+      renderLessons();
+      renderCases();
+      renderMomTest();
+      renderRice();
+      renderFlashcard();
+      initQuiz();
+    }
+
+    // =========================================================================
+    // NAVIGATION
+    // =========================================================================
+    function switchTab(tab) {
+      activeTab = tab;
+      document.querySelectorAll(".tab-panel").forEach(el => {
+        el.classList.toggle("hidden", el.id !== "panel-" + tab);
+      });
+      document.querySelectorAll(".tab-btn").forEach(btn => {
+        const isActive = btn.dataset.tab === tab;
+        btn.style.borderBottomColor = isActive ? "var(--primary)" : "transparent";
+        btn.style.color = isActive ? "var(--primary)" : "var(--muted-foreground)";
+      });
+      if (tab === "lab" && activeLab === "economics") {
+        updateEconomics();
+      }
+      window.scrollTo({ top: 0, behavior: "smooth" });
+    }
+
+    document.querySelectorAll(".tab-btn").forEach(btn => {
+      btn.addEventListener("click", () => switchTab(btn.dataset.tab));
+    });
+
+    // =========================================================================
+    // HEADER & OVERVIEW
+    // =========================================================================
+    function updateHeaderAndOverview() {
+      const lvl = getLevel(state.xp);
+      document.getElementById("header-xp").textContent = `${state.xp} XP`;
+      document.getElementById("header-level").textContent = lvl.short;
+      document.getElementById("header-lessons").textContent = `${state.completedLessons.length}/${LESSONS.length}`;
+
+      const solvedCount = Object.values(state.solvedCases).filter(v => v.correct).length;
+      const totalItems = LESSONS.length + CASE_STUDIES.length;
+      const doneItems = state.completedLessons.length + solvedCount;
+      const pct = Math.round((doneItems / totalItems) * 100);
+
+      document.getElementById("ov-progress-pct").textContent = `${pct}%`;
+      document.getElementById("ov-progress-bar").style.width = `${pct}%`;
+      document.getElementById("ov-lessons-stat").textContent = `${state.completedLessons.length} / ${LESSONS.length}`;
+      document.getElementById("ov-cases-stat").textContent = `${solvedCount} / ${CASE_STUDIES.length}`;
+      document.getElementById("ov-quiz-stat").textContent = state.bestQuizPct !== null ? `${state.bestQuizPct}%` : "—";
+      document.getElementById("ov-cards-stat").textContent = `${state.masteredCards.length} / ${FLASHCARDS.length}`;
+      document.getElementById("ov-level-desc").textContent = `Daraja: ${lvl.name} (${state.xp} XP)`;
+      document.getElementById("sidebar-lesson-count").textContent = `${state.completedLessons.length}/${LESSONS.length} tayyor`;
+
+      renderOverviewRoadmap();
+    }
+
+    function renderOverviewRoadmap() {
+      const el = document.getElementById("overview-roadmap");
+      el.innerHTML = LESSONS.map(l => {
+        const done = state.completedLessons.includes(l.id);
+        return `
+          <button onclick="openLesson(${l.id})" class="text-left p-3 rounded-lg border transition-colors ${done ? 'border-[var(--success)] surface-success-soft' : 'border-[var(--border)] bg-[var(--background)] hover:opacity-85'}">
+            <div class="flex items-center justify-between gap-2 text-xs">
+              <span class="text-[var(--muted-foreground)] font-mono">0${l.id} • ${escapeHtml(l.tag)}</span>
+              ${done ? `<span class="font-semibold" style="color: var(--success);">✓ Yakunlangan</span>` : `<span class="text-[var(--muted-foreground)]">${escapeHtml(l.duration)}</span>`}
+            </div>
+            <div class="text-sm font-medium mt-1">${escapeHtml(l.title)}</div>
+          </button>
+        `;
+      }).join("");
+    }
+
+    function renderRiskDiagram() {
+      document.querySelectorAll(".risk-card").forEach(btn => {
+        const r = btn.dataset.risk;
+        const active = r === selectedRisk;
+        btn.style.background = active ? "color-mix(in srgb, var(--primary) 9%, var(--background))" : "var(--background)";
+        btn.style.borderColor = active ? "var(--primary)" : "var(--border)";
+      });
+      const d = RISKS_DATA[selectedRisk];
+      document.getElementById("risk-detail").innerHTML = `
+        <div class="flex items-center justify-between gap-2">
+          <h4 class="text-sm font-semibold" style="color: ${d.color};">${escapeHtml(d.title)}</h4>
+          <span class="text-xs px-2 py-0.5 rounded surface-subtle text-[var(--muted-foreground)]">Javobgar: ${escapeHtml(d.owner)}</span>
+        </div>
+        <p class="text-sm leading-relaxed">${escapeHtml(d.question)}</p>
+        <div class="text-xs text-[var(--muted-foreground)] pt-1 border-t border-[var(--border)]">
+          <strong class="text-[var(--foreground)]">Tekshirish usullari:</strong> ${escapeHtml(d.methods)}
+        </div>
+        <div class="text-xs p-2.5 rounded-lg formula-box">${escapeHtml(d.note)}</div>
+      `;
+    }
+
+    document.querySelectorAll(".risk-card").forEach(btn => {
+      btn.addEventListener("click", () => {
+        selectedRisk = btn.dataset.risk;
+        renderRiskDiagram();
+      });
+    });
+
+    // =========================================================================
+    // LESSONS
+    // =========================================================================
+    function openLesson(id) {
+      activeLessonId = id;
+      switchTab("lessons");
+      renderLessons();
+    }
+
+    function renderLessons() {
+      const list = document.getElementById("lesson-list");
+      list.innerHTML = LESSONS.map(l => {
+        const active = l.id === activeLessonId;
+        const done = state.completedLessons.includes(l.id);
+        return `
+          <button onclick="activeLessonId=${l.id}; renderLessons();" class="w-full text-left p-3 rounded-xl border transition-colors ${active ? 'border-[var(--primary)] surface-primary-soft' : 'border-[var(--border)] bg-[var(--card)] hover:opacity-85'}">
+            <div class="flex items-center justify-between gap-2 text-xs">
+              <span class="text-[var(--muted-foreground)] font-mono">Modul ${l.id}</span>
+              <span class="${done ? 'text-[var(--success)] font-medium' : 'text-[var(--muted-foreground)]'}">${done ? '✓ Tugallandi' : l.duration}</span>
+            </div>
+            <div class="text-sm font-medium mt-0.5">${escapeHtml(l.title)}</div>
+          </button>
+        `;
+      }).join("");
+
+      const lesson = LESSONS.find(x => x.id === activeLessonId) || LESSONS[0];
+      const done = state.completedLessons.includes(lesson.id);
+      const nextLesson = LESSONS.find(x => x.id === lesson.id + 1);
+      const prevLesson = LESSONS.find(x => x.id === lesson.id - 1);
+
+      document.getElementById("lesson-detail-container").innerHTML = `
+        <div class="flex flex-wrap items-start justify-between gap-2 pb-4 border-b border-[var(--border)]">
+          <div class="space-y-1">
+            <div class="flex flex-wrap items-center gap-2 text-xs">
+              <span class="px-2 py-0.5 rounded-full badge-primary">${escapeHtml(lesson.tag)}</span>
+              <span class="text-[var(--muted-foreground)]">Modul ${lesson.id} / ${LESSONS.length} • ${escapeHtml(lesson.duration)}</span>
+            </div>
+            <h2 class="text-lg sm:text-xl font-semibold tracking-tight">${escapeHtml(lesson.title)}</h2>
+            <div class="text-xs text-[var(--muted-foreground)]">Asosiy manba: <em>${escapeHtml(lesson.source)}</em></div>
+          </div>
+          ${done ? `<span class="text-xs px-2.5 py-1 rounded-full badge-success">Yakunlangan ✓</span>` : ''}
+        </div>
+
+        <p class="text-sm leading-relaxed">${escapeHtml(lesson.summary)}</p>
+
+        <div class="space-y-3">
+          ${lesson.concepts.map(c => `
+            <div class="p-4 rounded-lg bg-[var(--background)] border border-[var(--border)] space-y-1">
+              <h3 class="text-sm font-semibold">${escapeHtml(c.h)}</h3>
+              <p class="text-sm text-[var(--muted-foreground)] leading-relaxed">${escapeHtml(c.p)}</p>
+            </div>
+          `).join("")}
+        </div>
+
+        <div class="space-y-1.5">
+          <div class="text-xs font-semibold uppercase tracking-wide text-[var(--muted-foreground)]">Formula / Tuzilma</div>
+          <pre class="formula-box rounded-lg p-3.5 text-xs sm:text-sm font-mono whitespace-pre-wrap leading-relaxed">${escapeHtml(lesson.formula)}</pre>
+        </div>
+
+        <div class="p-4 rounded-lg surface-primary-soft border border-[var(--border)] space-y-1.5">
+          <div class="text-xs font-semibold text-[var(--primary)]">Amaliy misol: ${escapeHtml(lesson.example.title)}</div>
+          <p class="text-sm leading-relaxed whitespace-pre-line">${escapeHtml(lesson.example.text)}</p>
+        </div>
+
+        <div class="space-y-2">
+          <div class="text-xs font-semibold uppercase tracking-wide text-[var(--error)]">Keng tarqalgan xatolar (Anti-patterns)</div>
+          <ul class="space-y-1.5 text-sm text-[var(--muted-foreground)]">
+            ${lesson.antipatterns.map(a => `<li class="flex gap-2 items-start"><span style="color:var(--error);">✕</span><span>${escapeHtml(a)}</span></li>`).join("")}
+          </ul>
+        </div>
+
+        <!-- Inline Concept Check -->
+        <div class="p-4 rounded-xl border border-[var(--border)] bg-[var(--background)] space-y-3">
+          <div class="text-xs font-semibold uppercase tracking-wide text-[var(--muted-foreground)]">O‘z-o‘zini tekshirish</div>
+          <div class="text-sm font-medium">${escapeHtml(lesson.check.q)}</div>
+          <div class="space-y-2" id="lesson-check-opts">
+            ${lesson.check.options.map((opt, idx) => `
+              <button onclick="checkLessonAnswer(${lesson.id}, ${idx})" class="w-full text-left px-3.5 py-2.5 rounded-lg border border-[var(--border)] bg-[var(--card)] text-sm hover:opacity-90 transition-all">
+                ${escapeHtml(opt)}
+              </button>
+            `).join("")}
+          </div>
+          <div id="lesson-check-fb" class="hidden text-xs p-3 rounded-lg"></div>
+        </div>
+
+        <!-- Actions -->
+        <div class="flex flex-wrap items-center justify-between gap-3 pt-3 border-t border-[var(--border)]">
+          <div class="flex gap-2">
+            ${prevLesson ? `<button onclick="activeLessonId=${prevLesson.id}; renderLessons();" class="px-3 py-2 rounded-lg text-xs font-medium border border-[var(--border)] hover:opacity-80">← Oldingi</button>` : ''}
+            ${nextLesson ? `<button onclick="activeLessonId=${nextLesson.id}; renderLessons();" class="px-3 py-2 rounded-lg text-xs font-medium border border-[var(--border)] hover:opacity-80">Keyingi →</button>` : ''}
+          </div>
+          <button onclick="toggleLessonDone(${lesson.id})" class="px-4 py-2 rounded-lg text-xs font-semibold transition-opacity ${done ? 'badge-success' : 'bg-[var(--primary)] text-[var(--primary-foreground)] hover:opacity-90'}">
+            ${done ? 'Yakunlangan ✓' : 'Darsni yakunlash (+50 XP)'}
+          </button>
+        </div>
+      `;
+    }
+
+    function checkLessonAnswer(lessonId, idx) {
+      const lesson = LESSONS.find(l => l.id === lessonId);
+      const fb = document.getElementById("lesson-check-fb");
+      const buttons = document.querySelectorAll("#lesson-check-opts button");
+      buttons.forEach((b, i) => {
+        b.style.borderColor = i === lesson.check.correct ? "var(--success)" : (i === idx ? "var(--error)" : "var(--border)");
+      });
+      fb.classList.remove("hidden");
+      if (idx === lesson.check.correct) {
+        fb.className = "text-xs p-3 rounded-lg badge-success";
+        fb.textContent = "To‘g‘ri! " + lesson.check.explain;
+      } else {
+        fb.className = "text-xs p-3 rounded-lg badge-error";
+        fb.textContent = "Aniq emas. " + lesson.check.explain;
+      }
+    }
+
+    function toggleLessonDone(id) {
+      if (!state.completedLessons.includes(id)) {
+        state.completedLessons.push(id);
+        addXP(50);
+      }
+      renderLessons();
+    }
+
+    // =========================================================================
+    // LAB SUBTABS
+    // =========================================================================
+    function switchLab(lab) {
+      activeLab = lab;
+      document.querySelectorAll(".lab-panel").forEach(p => p.classList.toggle("hidden", p.id !== "lab-" + lab));
+      document.querySelectorAll(".lab-subbtn").forEach(b => {
+        const active = b.dataset.lab === lab;
+        b.style.background = active ? "var(--primary)" : "var(--card)";
+        b.style.color = active ? "var(--primary-foreground)" : "var(--foreground)";
+        b.style.borderColor = active ? "var(--primary)" : "var(--border)";
+      });
+      if (lab === "economics") updateEconomics();
+      if (lab === "abtest") { updateSampleSize(); updateABResult(); updateHypothesis(); }
+      if (lab === "kano") updateKano();
+    }
+
+    document.querySelectorAll(".lab-subbtn").forEach(b => {
+      b.addEventListener("click", () => switchLab(b.dataset.lab));
+    });
+
+    // =========================================================================
+    // LAB A: RICE
+    // =========================================================================
+    function renderRice() {
+      const sorted = [...state.riceFeatures]
+        .map(f => ({ ...f, score: (f.reach * f.impact * f.confidence) / Math.max(f.effort, 0.1) }))
+        .sort((a, b) => b.score - a.score);
+      const maxScore = sorted.length ? Math.max(...sorted.map(x => x.score), 1) : 1;
+
+      const tbody = document.getElementById("rice-tbody");
+      if (!sorted.length) {
+        tbody.innerHTML = `<tr><td colspan="9" class="py-6 text-center text-xs text-[var(--muted-foreground)]">Hozircha funksiya yo‘q. Yuqoridan qo‘shing.</td></tr>`;
+        return;
+      }
+      tbody.innerHTML = sorted.map((f, i) => `
+        <tr class="border-b border-[var(--border)] last:border-b-0">
+          <td class="py-2.5 pr-2 font-mono text-xs text-[var(--muted-foreground)]">${i + 1}</td>
+          <td class="py-2.5 px-2 font-medium">${escapeHtml(f.name)}</td>
+          <td class="py-2.5 px-2 text-right tabular-nums text-xs">${Number(f.reach).toLocaleString()}</td>
+          <td class="py-2.5 px-2 text-right tabular-nums text-xs">${f.impact}</td>
+          <td class="py-2.5 px-2 text-right tabular-nums text-xs">${Math.round(f.confidence * 100)}%</td>
+          <td class="py-2.5 px-2 text-right tabular-nums text-xs">${f.effort}</td>
+          <td class="py-2.5 px-2 text-right font-bold tabular-nums" style="color: ${i === 0 ? 'var(--primary)' : 'var(--foreground)'};">${Math.round(f.score).toLocaleString()}</td>
+          <td class="py-2.5 pl-2">
+            <div class="w-full h-2 rounded-full surface-subtle overflow-hidden">
+              <div class="h-full rounded-full" style="width:${Math.round((f.score / maxScore) * 100)}%; background:${i === 0 ? 'var(--primary)' : 'var(--chart-2)'};"></div>
+            </div>
+          </td>
+          <td class="py-2.5 pl-2 text-right">
+            <button onclick="deleteRice(${f.id})" class="text-xs text-[var(--muted-foreground)] hover:text-[var(--error)]" title="O‘chirish">✕</button>
+          </td>
+        </tr>
+      `).join("");
+    }
+
+    document.getElementById("rice-form").addEventListener("submit", e => {
+      e.preventDefault();
+      const name = document.getElementById("rice-name").value.trim();
+      const reach = parseFloat(document.getElementById("rice-reach").value);
+      const impact = parseFloat(document.getElementById("rice-impact").value);
+      const confidence = parseFloat(document.getElementById("rice-confidence").value);
+      const effort = parseFloat(document.getElementById("rice-effort").value);
+      if (!name || reach <= 0 || effort <= 0) return;
+      state.riceFeatures.push({ id: Date.now(), name, reach, impact, confidence, effort });
+      document.getElementById("rice-name").value = "";
+      saveState();
+      renderRice();
+    });
+
+    function deleteRice(id) {
+      state.riceFeatures = state.riceFeatures.filter(x => x.id !== id);
+      saveState();
+      renderRice();
+    }
+
+    function resetRiceFeatures() {
+      state.riceFeatures = [...DEFAULT_RICE];
+      saveState();
+      renderRice();
+    }
+
+    // =========================================================================
+    // LAB B: UNIT ECONOMICS & COHORT CHART
+    // =========================================================================
+    function updateEconomics() {
+      const arpa = parseFloat(document.getElementById("ue-arpa").value);
+      const margin = parseFloat(document.getElementById("ue-margin").value) / 100;
+      const churn = parseFloat(document.getElementById("ue-churn").value) / 100;
+      const expansion = parseFloat(document.getElementById("ue-expansion").value) / 100;
+      const cac = parseFloat(document.getElementById("ue-cac").value);
+
+      document.getElementById("ue-arpa-val").textContent = `$${arpa}`;
+      document.getElementById("ue-margin-val").textContent = `${Math.round(margin * 100)}%`;
+      document.getElementById("ue-churn-val").textContent = `${(churn * 100).toFixed(1)}%`;
+      document.getElementById("ue-expansion-val").textContent = `${(expansion * 100).toFixed(1)}%`;
+      document.getElementById("ue-cac-val").textContent = `$${cac}`;
+
+      const monthlyGP = arpa * margin;
+      const ltv = monthlyGP / churn;
+      const ratio = ltv / cac;
+      const payback = cac / monthlyGP;
+      const annualGRR = Math.pow(1 - churn, 12) * 100;
+      const annualNRR = Math.pow(1 - churn + expansion, 12) * 100;
+
+      document.getElementById("ue-ltv").textContent = `$${Math.round(ltv).toLocaleString()}`;
+      document.getElementById("ue-ratio").textContent = `${ratio.toFixed(1)}:1`;
+      document.getElementById("ue-payback").textContent = `${payback.toFixed(1)} oy`;
+      document.getElementById("ue-nrr").textContent = `${Math.round(annualNRR)}%`;
+      document.getElementById("ue-grr").textContent = `GRR: ${Math.round(annualGRR)}%`;
+
+      const rb = document.getElementById("ue-ratio-badge");
+      if (ratio < 3) { rb.textContent = "Xavfli (<3:1)"; rb.style.color = "var(--error)"; }
+      else if (ratio <= 5) { rb.textContent = "Sog‘lom (3–5:1)"; rb.style.color = "var(--success)"; }
+      else { rb.textContent = "Kam sarmoya (>5:1)"; rb.style.color = "var(--warning)"; }
+
+      const pb = document.getElementById("ue-payback-badge");
+      if (payback <= 12) { pb.textContent = "Yaxshi (<12 oy)"; pb.style.color = "var(--success)"; }
+      else if (payback <= 18) { pb.textContent = "O‘rtacha"; pb.style.color = "var(--warning)"; }
+      else { pb.textContent = "Sekin (>18 oy)"; pb.style.color = "var(--error)"; }
+
+      // Build 12-month SVG line chart
+      const months = Array.from({ length: 13 }, (_, m) => m);
+      const custPts = months.map(m => Math.pow(1 - churn, m) * 100);
+      const revPts = months.map(m => Math.pow(1 - churn + expansion, m) * 100);
+      const maxY = Math.max(120, Math.ceil(Math.max(...revPts) / 20) * 20);
+
+      const W = 520, H = 200, padL = 38, padR = 14, padT = 14, padB = 26;
+      const plotW = W - padL - padR, plotH = H - padT - padB;
+      const x = m => padL + (m / 12) * plotW;
+      const y = v => padT + plotH - (Math.min(v, maxY) / maxY) * plotH;
+
+      const pathCust = custPts.map((v, i) => `${i === 0 ? 'M' : 'L'}${x(i).toFixed(1)},${y(v).toFixed(1)}`).join(" ");
+      const pathRev = revPts.map((v, i) => `${i === 0 ? 'M' : 'L'}${x(i).toFixed(1)},${y(v).toFixed(1)}`).join(" ");
+
+      const yTicks = [0, Math.round(maxY * 0.25), Math.round(maxY * 0.5), Math.round(maxY * 0.75), maxY];
+      const gridLines = yTicks.map(t => `
+        <line x1="${padL}" y1="${y(t)}" x2="${W - padR}" y2="${y(t)}" stroke="var(--border)" stroke-dasharray="${t === 100 ? '4,3' : ''}" stroke-width="1" />
+        <text x="${padL - 6}" y="${y(t) + 4}" text-anchor="end" fill="var(--muted-foreground)" font-size="12">${t}%</text>
+      `).join("");
+
+      const xLabels = [0, 3, 6, 9, 12].map(m => `
+        <text x="${x(m)}" y="${H - 6}" text-anchor="middle" fill="var(--muted-foreground)" font-size="12">${m}-oy</text>
+      `).join("");
+
+      document.getElementById("ue-chart").innerHTML = `
+        <svg viewBox="0 0 ${W} ${H}" class="w-full h-auto" role="img" aria-label="12 oylik saqlanish va daromad egri chizig‘i">
+          ${gridLines}
+          ${xLabels}
+          <path d="${pathCust}" fill="none" stroke="var(--chart-1)" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" />
+          <path d="${pathRev}" fill="none" stroke="var(--chart-2)" stroke-width="2.5" stroke-dasharray="5,3" stroke-linecap="round" stroke-linejoin="round" />
+          <circle cx="${x(12)}" cy="${y(custPts[12])}" r="3.5" fill="var(--chart-1)" />
+          <circle cx="${x(12)}" cy="${y(revPts[12])}" r="3.5" fill="var(--chart-2)" />
+        </svg>
+      `;
+    }
+
+    ["ue-arpa", "ue-margin", "ue-churn", "ue-expansion", "ue-cac"].forEach(id => {
+      document.getElementById(id).addEventListener("input", updateEconomics);
+    });
+
+    // =========================================================================
+    // LAB C: A/B TEST STATISTICS
+    // =========================================================================
+    function erf(x) {
+      // Abramowitz & Stegun approximation
+      const sign = x >= 0 ? 1 : -1;
+      x = Math.abs(x);
+      const t = 1 / (1 + 0.3275911 * x);
+      const y = 1 - (((((1.061405429 * t - 1.453152027) * t) + 1.421413741) * t - 0.284496736) * t + 0.254829592) * t * Math.exp(-x * x);
+      return sign * y;
+    }
+
+    function normalCDF(z) {
+      return 0.5 * (1 + erf(z / Math.SQRT2));
+    }
+
+    function zFromConfidence(conf) {
+      if (conf >= 0.99) return 2.5758;
+      if (conf >= 0.95) return 1.96;
+      return 1.6449;
+    }
+
+    function zFromPower(pwr) {
+      return pwr >= 0.90 ? 1.2816 : 0.8416;
+    }
+
+    function updateSampleSize() {
+      const p1 = Math.max(0.001, Math.min(0.99, parseFloat(document.getElementById("ab-base").value) / 100));
+      const mdeRel = Math.max(0.01, parseFloat(document.getElementById("ab-mde").value) / 100);
+      const p2 = Math.min(0.999, p1 * (1 + mdeRel));
+      const sig = parseFloat(document.getElementById("ab-sig").value);
+      const power = parseFloat(document.getElementById("ab-power").value);
+      const daily = Math.max(1, parseFloat(document.getElementById("ab-daily").value));
+
+      const za = zFromConfidence(sig);
+      const zb = zFromPower(power);
+      const pBar = (p1 + p2) / 2;
+      const diff = p2 - p1;
+      const num = Math.pow(za * Math.sqrt(2 * pBar * (1 - pBar)) + zb * Math.sqrt(p1 * (1 - p1) + p2 * (1 - p2)), 2);
+      const n = Math.ceil(num / (diff * diff));
+      const days = Math.max(1, Math.ceil(n / daily));
+
+      document.getElementById("ab-per-var").textContent = n.toLocaleString();
+      document.getElementById("ab-total").textContent = (n * 2).toLocaleString();
+      document.getElementById("ab-days").textContent = `${days} kun`;
+      document.getElementById("ab-mde-note").textContent =
+        `Maqsad: ${(p1 * 100).toFixed(2)}% dan ${(p2 * 100).toFixed(2)}% gacha (+${(mdeRel * 100).toFixed(0)}% nisbiy o‘sish) farqni aniqlash. ` +
+        (days < 7 ? "Eslatma: hafta kunlari siklini qamrash uchun testni kamida 7–14 kun davom ettiring." : "Eslatma: test muddati tugamasdan natijaga qarab to‘xtatmang (Peeking xatosi).");
+    }
+
+    function updateABResult() {
+      const na = Math.max(1, parseInt(document.getElementById("res-na").value, 10) || 1);
+      const ca = Math.max(0, Math.min(na, parseInt(document.getElementById("res-ca").value, 10) || 0));
+      const nb = Math.max(1, parseInt(document.getElementById("res-nb").value, 10) || 1);
+      const cb = Math.max(0, Math.min(nb, parseInt(document.getElementById("res-cb").value, 10) || 0));
+
+      const pa = ca / na;
+      const pb = cb / nb;
+      const pPool = (ca + cb) / (na + nb);
+      const se = Math.sqrt(pPool * (1 - pPool) * (1 / na + 1 / nb));
+      const z = se > 0 ? (pb - pa) / se : 0;
+      const pVal = 2 * (1 - normalCDF(Math.abs(z)));
+      const lift = pa > 0 ? ((pb - pa) / pa) * 100 : 0;
+
+      // SRM check (expected 50/50 chi-square 1 df)
+      const totalN = na + nb;
+      const exp = totalN / 2;
+      const chi2 = Math.pow(na - exp, 2) / exp + Math.pow(nb - exp, 2) / exp;
+      const srmP = 2 * (1 - normalCDF(Math.sqrt(chi2)));
+      const hasSRM = srmP < 0.001;
+
+      let verdictClass = "badge-warning";
+      let verdictTitle = "Statistik ahamiyatli farq yo‘q (p ≥ 0.05)";
+      let verdictText = "Hozircha tasodifni istisno qilib bo‘lmaydi. Yana namuna yig‘ing yoki gipotezani qayta ko‘rib chiqing.";
+
+      if (hasSRM) {
+        verdictClass = "badge-error";
+        verdictTitle = "⚠ SRM aniqlandi (taqsimot buzilgan!)";
+        verdictText = `50/50 o‘rniga ${(na / totalN * 100).toFixed(1)}% / ${(nb / totalN * 100).toFixed(1)}% (SRM p=${srmP.toExponential(2)}). Avval texnik/tracking xatosini tuzating, bu natijaga ishonib bo‘lmaydi!`;
+      } else if (pVal < 0.05 && pb > pa) {
+        verdictClass = "badge-success";
+        verdictTitle = "✓ Variant B statistik ahamiyatli G‘OLIB";
+        verdictText = `95% ishonch darajasida (p=${pVal.toFixed(4)}) B variant A dan yaxshiroq ishladi. Guardrail metrikalarni ham tekshirib joriy etishingiz mumkin.`;
+      } else if (pVal < 0.05 && pb < pa) {
+        verdictClass = "badge-error";
+        verdictTitle = "✕ Variant B konversiyani pasaytirdi";
+        verdictText = `Statistik ahamiyatli salbiy natija (p=${pVal.toFixed(4)}). Variant B ni joriy etmang va sababini o‘rganing.`;
+      }
+
+      document.getElementById("ab-result-box").innerHTML = `
+        <div class="grid grid-cols-3 gap-2 text-center pb-2 border-b border-[var(--border)]">
+          <div>
+            <div class="text-xs text-[var(--muted-foreground)]">CR (A / B)</div>
+            <div class="font-semibold tabular-nums">${(pa * 100).toFixed(2)}% / ${(pb * 100).toFixed(2)}%</div>
+          </div>
+          <div>
+            <div class="text-xs text-[var(--muted-foreground)]">Nisbiy farq</div>
+            <div class="font-semibold tabular-nums" style="color:${lift >= 0 ? 'var(--success)' : 'var(--error)'};">${lift >= 0 ? '+' : ''}${lift.toFixed(1)}%</div>
+          </div>
+          <div>
+            <div class="text-xs text-[var(--muted-foreground)]">p-value</div>
+            <div class="font-semibold tabular-nums">${pVal < 0.0001 ? '<0.0001' : pVal.toFixed(4)}</div>
+          </div>
+        </div>
+        <div class="p-3 rounded-lg ${verdictClass}">
+          <div class="font-semibold text-xs">${verdictTitle}</div>
+          <p class="text-xs mt-1 leading-relaxed">${verdictText}</p>
+        </div>
+      `;
+    }
+
+    function updateHypothesis() {
+      const c = document.getElementById("hyp-change").value.trim() || "[o‘zgarish]";
+      const s = document.getElementById("hyp-seg").value.trim() || "[segment]";
+      const m = document.getElementById("hyp-metric").value.trim() || "[metrika]";
+      const w = document.getElementById("hyp-why").value.trim() || "[dalil]";
+      document.getElementById("hyp-output").innerHTML =
+        `Agar biz <strong>${escapeHtml(c)}</strong>, u holda <strong>${escapeHtml(s)}</strong> uchun <strong>${escapeHtml(m)}</strong>, chunki <strong>${escapeHtml(w)}</strong>.`;
+    }
+
+    ["ab-base", "ab-mde", "ab-sig", "ab-power", "ab-daily"].forEach(id => document.getElementById(id).addEventListener("input", updateSampleSize));
+    ["res-na", "res-ca", "res-nb", "res-cb"].forEach(id => document.getElementById(id).addEventListener("input", updateABResult));
+    ["hyp-change", "hyp-seg", "hyp-metric", "hyp-why"].forEach(id => document.getElementById(id).addEventListener("input", updateHypothesis));
+
+    // =========================================================================
+    // LAB D: KANO MODEL
+    // =========================================================================
+    const KANO_MATRIX = [
+      ["Q", "A", "A", "A", "O"],
+      ["R", "I", "I", "I", "M"],
+      ["R", "I", "I", "I", "M"],
+      ["R", "I", "I", "I", "M"],
+      ["R", "R", "R", "R", "Q"]
+    ];
+    const KANO_INFO = {
+      M: { name: "Must-be (Asosiy talab)", cls: "badge-error", advice: "Bo‘lmasa mijoz qattiq norozi bo‘ladi, ammo bo‘lsa alohida xursand qilmaydi. Buni birinchi navbatda va xatosiz bajarish shart!" },
+      O: { name: "Performance (Samaradorlik)", cls: "badge-primary", advice: "Qancha yaxshi/tez/ko‘p bo‘lsa, mijoz qoniqishi shuncha oshadi. Raqobatchilardan ustunlik yaratish uchun yaxshi maydon." },
+      A: { name: "Attractive (Delighter / Zavq beruvchi)", cls: "badge-success", advice: "Mijoz buni kutmaydi, bo‘lmasa xafa bo‘lmaydi, lekin bo‘lsa juda xursand bo‘ladi! Must-be lar hal bo‘lgach, innovatsiya uchun ishlating." },
+      I: { name: "Indifferent (Befarq)", cls: "surface-subtle border border-[var(--border)]", advice: "Mijoz uchun bu funksiyaning bor-yo‘qligi ahamiyatsiz. Vaqt va muhandislik resursini sarflamang!" },
+      R: { name: "Reverse (Teskari)", cls: "badge-warning", advice: "Bu funksiya mijozga yoqmaydi! Uni qo‘shsangiz qoniqish pasayadi — olib tashlash yoki ixtiyoriy qilish kerak." },
+      Q: { name: "Questionable (Shubhali)", cls: "surface-subtle border border-[var(--border)]", advice: "Javoblar bir-biriga zid (savol noaniq bo‘lgan yoki respondent tushunmagan). So‘rovnomani qayta tekshiring." }
+    };
+    const KANO_LABELS = ["Yoqadi", "Kerak", "Befarq", "Chidayman", "Yoqmaydi"];
+
+    function updateKano() {
+      const f = parseInt(document.getElementById("kano-func").value, 10);
+      const d = parseInt(document.getElementById("kano-dys").value, 10);
+      const code = KANO_MATRIX[f][d];
+      const info = KANO_INFO[code];
+      document.getElementById("kano-result").innerHTML = `
+        <div class="flex flex-wrap items-center gap-2">
+          <span class="text-xs px-2.5 py-1 rounded-full font-semibold ${info.cls}">${code} — ${info.name}</span>
+        </div>
+        <p class="text-sm text-[var(--muted-foreground)] leading-relaxed">${info.advice}</p>
+      `;
+
+      // Render matrix highlighting current cell
+      const thead = `<tr><th class="p-1.5 border border-[var(--border)] text-[var(--muted-foreground)]">Funksional \\ Disfunks.</th>` +
+        KANO_LABELS.map(l => `<th class="p-1.5 border border-[var(--border)] text-[var(--muted-foreground)]">${l}</th>`).join("") + `</tr>`;
+      const tbody = KANO_MATRIX.map((row, ri) =>
+        `<tr><th class="p-1.5 border border-[var(--border)] text-left text-[var(--muted-foreground)]">${KANO_LABELS[ri]}</th>` +
+        row.map((cell, ci) => {
+          const isSel = ri === f && ci === d;
+          return `<td class="p-1.5 border border-[var(--border)] font-mono ${isSel ? 'font-bold bg-[var(--primary)] text-[var(--primary-foreground)]' : 'surface-subtle'}">${cell}</td>`;
+        }).join("") + `</tr>`
+      ).join("");
+      document.getElementById("kano-matrix-table").innerHTML = `<thead>${thead}</thead><tbody>${tbody}</tbody>`;
+    }
+
+    document.getElementById("kano-func").addEventListener("change", updateKano);
+    document.getElementById("kano-dys").addEventListener("change", updateKano);
+
+    // =========================================================================
+    // CASE STUDIES & MOM TEST
+    // =========================================================================
+    function renderCases() {
+      const solvedCount = Object.values(state.solvedCases).filter(v => v.correct).length;
+      document.getElementById("cases-score-badge").textContent = `${solvedCount} / ${CASE_STUDIES.length} yechilgan`;
+
+      document.getElementById("case-list").innerHTML = CASE_STUDIES.map(c => {
+        const active = c.id === activeCaseId;
+        const ans = state.solvedCases[c.id];
+        return `
+          <button onclick="activeCaseId=${c.id}; renderCases();" class="w-full text-left p-3.5 rounded-xl border transition-colors ${active ? 'border-[var(--primary)] surface-primary-soft' : 'border-[var(--border)] bg-[var(--card)] hover:opacity-85'}">
+            <div class="flex items-center justify-between gap-2 text-xs">
+              <span class="text-[var(--muted-foreground)]">Case #${c.id} • ${escapeHtml(c.difficulty)}</span>
+              ${ans ? (ans.correct ? `<span class="text-[var(--success)] font-medium">✓ To‘g‘ri</span>` : `<span class="text-[var(--warning)] font-medium">Qayta urinish</span>`) : ''}
+            </div>
+            <div class="text-sm font-medium mt-1">${escapeHtml(c.title)}</div>
+          </button>
+        `;
+      }).join("");
+
+      const cs = CASE_STUDIES.find(x => x.id === activeCaseId) || CASE_STUDIES[0];
+      const saved = state.solvedCases[cs.id];
+
+      document.getElementById("case-detail").innerHTML = `
+        <div class="flex flex-wrap items-center justify-between gap-2 pb-3 border-b border-[var(--border)]">
+          <div>
+            <div class="text-xs text-[var(--muted-foreground)]">Case #${cs.id} • Murakkablik: ${escapeHtml(cs.difficulty)}</div>
+            <h3 class="text-lg font-semibold mt-0.5">${escapeHtml(cs.title)}</h3>
+          </div>
+          ${saved && saved.correct ? `<span class="text-xs px-2.5 py-1 rounded-full badge-success">Yechilgan (+60 XP)</span>` : ''}
+        </div>
+        <p class="text-sm leading-relaxed">${escapeHtml(cs.context)}</p>
+        <div class="grid grid-cols-2 sm:grid-cols-4 gap-2">
+          ${cs.metrics.map(m => `
+            <div class="p-2.5 rounded-lg border border-[var(--border)] bg-[var(--background)]">
+              <div class="text-xs text-[var(--muted-foreground)]">${escapeHtml(m.k)}</div>
+              <div class="text-xs sm:text-sm font-semibold mt-0.5 tabular-nums">${escapeHtml(m.v)}</div>
+            </div>
+          `).join("")}
+        </div>
+        <div class="text-sm font-semibold pt-1">${escapeHtml(cs.question)}</div>
+        <div class="space-y-2.5">
+          ${cs.options.map((o, idx) => {
+            const picked = saved && saved.choice === idx;
+            let border = "var(--border)";
+            let bg = "var(--background)";
+            if (picked) {
+              border = o.ok ? "var(--success)" : "var(--error)";
+              bg = o.ok ? "color-mix(in srgb, var(--success) 9%, transparent)" : "color-mix(in srgb, var(--error) 8%, transparent)";
+            }
+            return `
+              <button onclick="answerCase(${cs.id}, ${idx})" style="border-color:${border}; background:${bg};" class="w-full text-left p-3.5 rounded-xl border transition-all hover:opacity-95 space-y-1.5">
+                <div class="text-sm font-medium">${escapeHtml(o.label)}</div>
+                ${picked ? `<div class="text-xs leading-relaxed" style="color:${o.ok ? 'var(--success)' : 'var(--error)'};">${escapeHtml(o.fb)}</div>` : ''}
+              </button>
+            `;
+          }).join("")}
+        </div>
+      `;
+    }
+
+    function answerCase(caseId, idx) {
+      const cs = CASE_STUDIES.find(c => c.id === caseId);
+      const isOk = cs.options[idx].ok;
+      const prev = state.solvedCases[caseId];
+      state.solvedCases[caseId] = { choice: idx, correct: isOk || (prev && prev.correct) };
+      if (isOk && !(prev && prev.correct)) {
+        addXP(60);
+      } else {
+        saveState();
+      }
+      renderCases();
+    }
+
+    function renderMomTest() {
+      const correctCount = MOM_TEST_QUESTIONS.filter((m, i) => state.momAnswers[i] === m.good).length;
+      document.getElementById("mom-score").textContent = `${correctCount} / ${MOM_TEST_QUESTIONS.length}`;
+      document.getElementById("mom-list").innerHTML = MOM_TEST_QUESTIONS.map((m, i) => {
+        const ans = state.momAnswers[i];
+        const answered = typeof ans === "boolean";
+        const isCorrect = answered && ans === m.good;
+        return `
+          <div class="p-3.5 rounded-xl border border-[var(--border)] bg-[var(--background)] space-y-2.5 flex flex-col justify-between">
+            <p class="text-sm font-medium leading-snug">${escapeHtml(m.q)}</p>
+            <div class="space-y-2">
+              <div class="flex gap-2">
+                <button onclick="answerMom(${i}, true)" class="flex-1 py-1.5 rounded-lg text-xs font-medium border ${ans === true ? 'badge-success' : 'border-[var(--border)] bg-[var(--card)]'}">Yaxshi savol</button>
+                <button onclick="answerMom(${i}, false)" class="flex-1 py-1.5 rounded-lg text-xs font-medium border ${ans === false ? 'badge-error' : 'border-[var(--border)] bg-[var(--card)]'}">Yomon savol</button>
+              </div>
+              ${answered ? `<div class="text-xs leading-relaxed p-2 rounded-lg ${isCorrect ? 'badge-success' : 'badge-warning'}">${isCorrect ? '✓ ' : '✕ '}${escapeHtml(m.why)}</div>` : ''}
+            </div>
+          </div>
+        `;
+      }).join("");
+    }
+
+    function answerMom(idx, val) {
+      const wasCorrect = state.momAnswers[idx] === MOM_TEST_QUESTIONS[idx].good;
+      state.momAnswers[idx] = val;
+      if (!wasCorrect && val === MOM_TEST_QUESTIONS[idx].good) {
+        addXP(10);
+      } else {
+        saveState();
+      }
+      renderMomTest();
+    }
+
+    // =========================================================================
+    // QUIZ & FLASHCARDS
+    // =========================================================================
+    function setQuizMode(mode) {
+      const isQuiz = mode === "quiz";
+      document.getElementById("quiz-view").classList.toggle("hidden", !isQuiz);
+      document.getElementById("cards-view").classList.toggle("hidden", isQuiz);
+      const bq = document.getElementById("qmode-quiz");
+      const bc = document.getElementById("qmode-cards");
+      bq.style.background = isQuiz ? "var(--primary)" : "var(--card)";
+      bq.style.color = isQuiz ? "var(--primary-foreground)" : "var(--foreground)";
+      bq.style.borderColor = isQuiz ? "var(--primary)" : "var(--border)";
+      bc.style.background = !isQuiz ? "var(--primary)" : "var(--card)";
+      bc.style.color = !isQuiz ? "var(--primary-foreground)" : "var(--foreground)";
+      bc.style.borderColor = !isQuiz ? "var(--primary)" : "var(--border)";
+    }
+
+    function renderTopicFilters() {
+      const topics = ["Hammasi", ...new Set(QUIZ_QUESTIONS.map(q => q.topic))];
+      document.getElementById("quiz-topic-filters").innerHTML = topics.map(t => `
+        <button onclick="quizTopic='${escapeHtml(t)}'; initQuiz();" class="px-3 py-1 rounded-full text-xs border transition-colors ${quizTopic === t ? 'badge-primary font-medium' : 'border-[var(--border)] text-[var(--muted-foreground)] hover:opacity-80'}">${escapeHtml(t)}</button>
+      `).join("");
+    }
+
+    function initQuiz(customPool) {
+      renderTopicFilters();
+      quizPool = customPool || QUIZ_QUESTIONS.filter(q => quizTopic === "Hammasi" || q.topic === quizTopic);
+      quizIdx = 0;
+      quizScore = 0;
+      quizAnswered = false;
+      quizWrong = [];
+      quizFinished = false;
+      renderQuizCard();
+    }
+
+    function renderQuizCard() {
+      const el = document.getElementById("quiz-card");
+      if (quizFinished) {
+        const pct = Math.round((quizScore / quizPool.length) * 100);
+        if (quizTopic === "Hammasi" && (state.bestQuizPct === null || pct > state.bestQuizPct)) {
+          state.bestQuizPct = pct;
+          saveState();
+        }
+        el.innerHTML = `
+          <div class="text-center py-6 space-y-3">
+            <div class="text-4xl font-bold tabular-nums" style="color:${pct >= 70 ? 'var(--success)' : 'var(--warning)'};">${pct}%</div>
+            <h3 class="text-lg font-semibold">Test yakunlandi: ${quizScore} / ${quizPool.length} to‘g‘ri</h3>
+            <p class="text-xs text-[var(--muted-foreground)] max-w-md mx-auto">
+              ${pct >= 80 ? "Ajoyib natija! Siz Product Management ilmiy asoslarini chuqur o‘zlashtiribsiz." : "Yaxshi urinish! Xato qilgan mavzularni darslar bo‘limida qayta ko‘rib chiqing."}
+            </p>
+            <div class="flex flex-wrap justify-center gap-2 pt-2">
+              <button onclick="initQuiz()" class="px-4 py-2 rounded-lg text-xs font-medium bg-[var(--primary)] text-[var(--primary-foreground)]">Qayta boshlash</button>
+              ${quizWrong.length ? `<button onclick="retryWrongQuiz()" class="px-4 py-2 rounded-lg text-xs font-medium border border-[var(--border)]">Xato savollarni qayta ishlash (${quizWrong.length})</button>` : ''}
+            </div>
+          </div>
+        `;
+        return;
+      }
+
+      const item = quizPool[quizIdx];
+      el.innerHTML = `
+        <div class="flex items-center justify-between text-xs text-[var(--muted-foreground)]">
+          <span class="px-2 py-0.5 rounded surface-subtle">${escapeHtml(item.topic)}</span>
+          <span class="tabular-nums">Savol ${quizIdx + 1} / ${quizPool.length} • To‘g‘ri: ${quizScore}</span>
+        </div>
+        <div class="w-full h-1.5 rounded-full surface-subtle overflow-hidden">
+          <div class="h-full transition-all" style="width:${Math.round(((quizIdx) / quizPool.length) * 100)}%; background: var(--primary);"></div>
+        </div>
+        <h3 class="text-base sm:text-lg font-medium leading-snug">${escapeHtml(item.q)}</h3>
+        <div class="space-y-2" id="q-opts">
+          ${item.opts.map((o, i) => `
+            <button onclick="selectQuizOpt(${i})" class="w-full text-left px-4 py-3 rounded-lg border border-[var(--border)] bg-[var(--background)] text-sm hover:opacity-90 transition-all">
+              ${escapeHtml(o)}
+            </button>
+          `).join("")}
+        </div>
+        <div id="q-feedback" class="hidden space-y-3"></div>
+      `;
+    }
+
+    function selectQuizOpt(idx) {
+      if (quizAnswered) return;
+      quizAnswered = true;
+      const item = quizPool[quizIdx];
+      const ok = idx === item.ans;
+      if (ok) { quizScore++; addXP(15); } else { quizWrong.push(item); }
+
+      document.querySelectorAll("#q-opts button").forEach((b, i) => {
+        b.disabled = true;
+        if (i === item.ans) {
+          b.style.borderColor = "var(--success)";
+          b.style.background = "color-mix(in srgb, var(--success) 10%, transparent)";
+        } else if (i === idx) {
+          b.style.borderColor = "var(--error)";
+          b.style.background = "color-mix(in srgb, var(--error) 10%, transparent)";
+        }
+      });
+
+      const fb = document.getElementById("q-feedback");
+      fb.classList.remove("hidden");
+      fb.innerHTML = `
+        <div class="p-3 rounded-lg text-xs leading-relaxed ${ok ? 'badge-success' : 'badge-error'}">
+          <strong>${ok ? 'To‘g‘ri! (+15 XP)' : 'Noto‘g‘ri.'}</strong> ${escapeHtml(item.exp)}
+        </div>
+        <div class="flex justify-end">
+          <button onclick="nextQuizQuestion()" class="px-4 py-2 rounded-lg text-xs font-medium bg-[var(--primary)] text-[var(--primary-foreground)]">
+            ${quizIdx + 1 < quizPool.length ? 'Keyingi savol →' : 'Natijani ko‘rish'}
+          </button>
+        </div>
+      `;
+    }
+
+    function nextQuizQuestion() {
+      if (quizIdx + 1 < quizPool.length) {
+        quizIdx++;
+        quizAnswered = false;
+      } else {
+        quizFinished = true;
+      }
+      renderQuizCard();
+    }
+
+    function retryWrongQuiz() {
+      initQuiz([...quizWrong]);
+    }
+
+    // Flashcards
+    function renderFlashcard() {
+      const realIdx = cardOrder[cardIdx];
+      const card = FLASHCARDS[realIdx];
+      document.getElementById("fc-counter").textContent = `${cardIdx + 1} / ${FLASHCARDS.length}`;
+      document.getElementById("fc-mastered").textContent = `O‘zlashtirilgan: ${state.masteredCards.length} / ${FLASHCARDS.length}`;
+      document.getElementById("fc-progress").style.width = `${Math.round((state.masteredCards.length / FLASHCARDS.length) * 100)}%`;
+      document.getElementById("fc-cat").textContent = card.cat;
+      document.getElementById("fc-front").textContent = card.front;
+      document.getElementById("fc-back").textContent = card.back;
+      document.getElementById("fc-back-formula").textContent = card.formula || "";
+      document.getElementById("fc-inner").classList.toggle("flipped", cardFlipped);
+    }
+
+    function flipCard() {
+      cardFlipped = !cardFlipped;
+      document.getElementById("fc-inner").classList.toggle("flipped", cardFlipped);
+    }
+
+    function nextCard() {
+      cardFlipped = false;
+      cardIdx = (cardIdx + 1) % cardOrder.length;
+      renderFlashcard();
+    }
+
+    function prevCard() {
+      cardFlipped = false;
+      cardIdx = (cardIdx - 1 + cardOrder.length) % cardOrder.length;
+      renderFlashcard();
+    }
+
+    function markCard(known) {
+      const realIdx = cardOrder[cardIdx];
+      if (known) {
+        if (!state.masteredCards.includes(realIdx)) {
+          state.masteredCards.push(realIdx);
+          addXP(10);
+        }
+      } else {
+        state.masteredCards = state.masteredCards.filter(x => x !== realIdx);
+        saveState();
+      }
+      nextCard();
+    }
+
+    function shuffleFlashcards() {
+      for (let i = cardOrder.length - 1; i > 0; i--) {
+        const j = Math.floor(Math.random() * (i + 1));
+        [cardOrder[i], cardOrder[j]] = [cardOrder[j], cardOrder[i]];
+      }
+      cardIdx = 0;
+      cardFlipped = false;
+      renderFlashcard();
+    }
+
+    // =========================================================================
+    // GLOSSARY & BOOKS
+    // =========================================================================
+    function renderGlossary() {
+      const q = document.getElementById("gloss-search").value.toLowerCase().trim();
+      const cat = document.getElementById("gloss-cat").value;
+      const items = GLOSSARY.filter(g => {
+        const matchCat = cat === "all" || g.cat === cat;
+        const matchQ = !q || g.term.toLowerCase().includes(q) || g.def.toLowerCase().includes(q);
+        return matchCat && matchQ;
+      });
+      const grid = document.getElementById("gloss-grid");
+      if (!items.length) {
+        grid.innerHTML = `<div class="col-span-full text-center py-6 text-xs text-[var(--muted-foreground)]">Hech narsa topilmadi.</div>`;
+        return;
+      }
+      grid.innerHTML = items.map(g => `
+        <div class="p-3.5 rounded-lg border border-[var(--border)] bg-[var(--background)] space-y-1.5">
+          <div class="flex items-start justify-between gap-2">
+            <div class="text-sm font-semibold">${escapeHtml(g.term)}</div>
+            <span class="text-xs px-2 py-0.5 rounded surface-subtle text-[var(--muted-foreground)] shrink-0">${escapeHtml(g.cat)}</span>
+          </div>
+          <p class="text-xs text-[var(--muted-foreground)] leading-relaxed">${escapeHtml(g.def)}</p>
+          ${g.formula ? `<div class="text-xs font-mono pt-1" style="color: var(--primary);">${escapeHtml(g.formula)}</div>` : ''}
+        </div>
+      `).join("");
+    }
+
+    function renderBooks() {
+      document.getElementById("books-grid").innerHTML = BOOKS.map(b => `
+        <div class="bg-[var(--card)] border border-[var(--border)] rounded-xl p-4 space-y-1.5">
+          <div class="text-xs text-[var(--muted-foreground)] tabular-nums">${b.year} • ${escapeHtml(b.author)}</div>
+          <div class="text-sm font-semibold">${escapeHtml(b.title)}</div>
+          <p class="text-xs text-[var(--muted-foreground)] leading-relaxed">${escapeHtml(b.note)}</p>
+        </div>
+      `).join("");
+    }
+
+    document.getElementById("gloss-search").addEventListener("input", renderGlossary);
+    document.getElementById("gloss-cat").addEventListener("change", renderGlossary);
+
+    // =========================================================================
+    // INIT
+    // =========================================================================
+    switchTab("overview");
+    renderRiskDiagram();
+    updateHeaderAndOverview();
+    renderLessons();
+    switchLab("rice");
+    renderRice();
+    updateEconomics();
+    updateSampleSize();
+    updateABResult();
+    updateHypothesis();
+    updateKano();
+    renderCases();
+    renderMomTest();
+    setQuizMode("quiz");
+    initQuiz();
+    renderFlashcard();
+    renderGlossary();
+    renderBooks();
+
+    // =========================================================================
+    // THEME, SHARE, TOAST, TELEGRAM MINI APP & PWA
+    // =========================================================================
+    const THEME_KEY = "pm_ilmiy_lab_theme";
+
+    function showToast(msg) {
+      const t = document.getElementById("toast");
+      if (!t) return;
+      t.textContent = msg;
+      t.classList.add("show");
+      clearTimeout(window.__toastTimer);
+      window.__toastTimer = setTimeout(() => t.classList.remove("show"), 2400);
+    }
+
+    function applyTheme(theme) {
+      document.documentElement.setAttribute("data-theme", theme);
+      const icon = document.getElementById("theme-icon");
+      if (icon) icon.textContent = theme === "dark" ? "☀️" : "🌙";
+      const meta = document.querySelector('meta[name="theme-color"]');
+      if (meta) meta.setAttribute("content", theme === "dark" ? "#0b1120" : "#2563eb");
+      try {
+        const tg = window.Telegram && window.Telegram.WebApp;
+        if (tg && tg.setHeaderColor) {
+          tg.setHeaderColor(theme === "dark" ? "#0b1120" : "#f8fafc");
+        }
+        if (tg && tg.setBackgroundColor) {
+          tg.setBackgroundColor(theme === "dark" ? "#0b1120" : "#f8fafc");
+        }
+      } catch (e) {}
+    }
+
+    function toggleTheme() {
+      const cur = document.documentElement.getAttribute("data-theme") || "light";
+      const next = cur === "dark" ? "light" : "dark";
+      try { localStorage.setItem(THEME_KEY, next); } catch (e) {}
+      applyTheme(next);
+      haptic("light");
+    }
+
+    function haptic(kind) {
+      try {
+        const hf = window.Telegram && window.Telegram.WebApp && window.Telegram.WebApp.HapticFeedback;
+        if (hf && hf.impactOccurred) hf.impactOccurred(kind || "light");
+      } catch (e) {}
+    }
+
+    function shareApp() {
+      const url = location.href.startsWith("http") ? location.href : "";
+      const text = "PM Ilmiy Lab — Product Management bo‘yicha o‘zbekcha ilmiy o‘quv ilova, kalkulyatorlar va testlar!";
+      try {
+        const tg = window.Telegram && window.Telegram.WebApp;
+        if (tg && url && tg.openTelegramLink) {
+          tg.openTelegramLink("https://t.me/share/url?url=" + encodeURIComponent(url) + "&text=" + encodeURIComponent(text));
+          return;
+        }
+      } catch (e) {}
+      if (navigator.share) {
+        navigator.share({ title: "PM Ilmiy Lab", text, url: url || undefined }).catch(() => {});
+        return;
+      }
+      if (url && navigator.clipboard) {
+        navigator.clipboard.writeText(url).then(() => showToast("Havola nusxalandi!")).catch(() => showToast("Faylni Telegram orqali yuborishingiz mumkin"));
+        return;
+      }
+      showToast("Bu .html faylni to‘g‘ridan-to‘g‘ri Telegram'da ulashing");
+    }
+
+    function initThemeAndTelegram() {
+      let saved = null;
+      try { saved = localStorage.getItem(THEME_KEY); } catch (e) {}
+      const sysDark = window.matchMedia && window.matchMedia("(prefers-color-scheme: dark)").matches;
+      applyTheme(saved || (sysDark ? "dark" : "light"));
+
+      const tryTg = () => {
+        const tg = window.Telegram && window.Telegram.WebApp;
+        if (!tg) return false;
+        try {
+          tg.ready();
+          tg.expand();
+          if (!saved && tg.colorScheme) {
+            applyTheme(tg.colorScheme === "dark" ? "dark" : "light");
+          }
+          if (tg.onEvent) {
+            tg.onEvent("themeChanged", () => {
+              let userPref = null;
+              try { userPref = localStorage.getItem(THEME_KEY); } catch (e) {}
+              if (!userPref && tg.colorScheme) {
+                applyTheme(tg.colorScheme === "dark" ? "dark" : "light");
+              }
+            });
+          }
+          const user = tg.initDataUnsafe && tg.initDataUnsafe.user;
+          if (user && user.first_name) {
+            const g = document.getElementById("tg-greeting");
+            if (g) g.textContent = "Salom, " + user.first_name + "! • ";
+          }
+        } catch (e) {}
+        return true;
+      };
+
+      if (!tryTg()) {
+        // Retry briefly in case async telegram-web-app.js finishes loading
+        let tries = 0;
+        const iv = setInterval(() => {
+          tries++;
+          if (tryTg() || tries > 15) clearInterval(iv);
+        }, 200);
+      }
+    }
+
+    // Hook subtle haptic feedback onto XP rewards
+    const __origAddXP = addXP;
+    addXP = function(amount) {
+      haptic("medium");
+      __origAddXP(amount);
+    };
+
+    initThemeAndTelegram();
+
+    // Register offline Service Worker only over http/https (not file://)
+    if ("serviceWorker" in navigator && (location.protocol === "https:" || location.hostname === "localhost")) {
+      window.addEventListener("load", () => {
+        navigator.serviceWorker.register("./sw.js").catch(() => {});
+      });
+    }
+
+  </script>
+</body>
+</html>
